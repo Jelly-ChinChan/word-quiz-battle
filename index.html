@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>化學大亂鬥 Chemistry Battle</title>
+
 <style>
 :root{
   color-scheme:dark;
@@ -12,63 +13,70 @@
   --line:#31435a;
   --ink:#f4f7ff;
   --muted:#a9bad1;
-  --accent:#60e5ce
+  --accent:#60e5ce;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
-  background:radial-gradient(ellipse at top,#223954,var(--bg) 65%);
+  min-height:100vh;
+  background:radial-gradient(
+    ellipse at top,#223954,var(--bg) 65%
+  );
   color:var(--ink);
-  font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif;
-  min-height:100vh
+  font:16px/1.5 system-ui,
+    "Microsoft JhengHei",sans-serif;
 }
-main{max-width:780px;margin:auto;padding:18px}
-header{text-align:center;margin:8px 0 20px}
+
+main{
+  max-width:780px;
+  margin:auto;
+  padding:16px;
+}
+
+header{
+  text-align:center;
+  margin:10px 0 20px;
+}
+
 h1{
-  font-size:clamp(26px,6vw,42px);
-  margin:0;
+  margin:5px 0;
   color:var(--accent);
-  letter-spacing:2px
+  font-size:clamp(28px,7vw,42px);
+  letter-spacing:2px;
 }
-h2{margin:0 0 12px;font-size:22px}
+
+h2{font-size:21px;margin:0 0 12px}
+h3{margin:0}
 p{margin:7px 0}
 small,.muted{color:var(--muted)}
+
 .panel{
   background:var(--panel);
   border:1px solid var(--line);
   border-radius:20px;
   padding:16px;
   margin:12px 0;
-  box-shadow:0 12px 35px #0003
+  box-shadow:0 12px 35px #0003;
 }
+
+.tag{
+  display:inline-block;
+  background:#293d54;
+  border-radius:20px;
+  padding:4px 12px;
+  font-size:12px;
+}
+
 .grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:9px
+  gap:9px;
 }
-.choice{
-  background:#101b2c;
-  border:2px solid #31435a;
-  border-radius:14px;
-  padding:8px;
-  color:var(--ink);
-  cursor:pointer;
-  text-align:center;
-  min-width:0
-}
-.choice[aria-pressed=true]{
-  border-color:var(--accent);
-  background:#20384a;
-  box-shadow:0 0 15px #60e5ce35
-}
-.choice svg{
-  width:100%;
-  max-height:120px;
-  display:block
-}
-.choice strong{display:block;font-size:14px}
-.choice small{font-size:12px}
+
 button,input,select{font:inherit}
+
 button{
   cursor:pointer;
   color:inherit;
@@ -76,317 +84,239 @@ button{
   background:#253a50;
   border-radius:12px;
   padding:12px;
-  font-weight:700
+  font-weight:700;
 }
-button:disabled{opacity:.5;cursor:default}
+
+button:disabled{
+  opacity:.55;
+  cursor:default;
+}
+
 button.primary{
-  background:#5ce4cc;
+  background:var(--accent);
   color:#112b32;
-  border:0
+  border:0;
 }
-button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:3px solid #f7cb67;
-  outline-offset:2px
+
+button:focus-visible{
+  outline:3px solid #ffd271;
 }
+
+.choice{
+  background:#101b2c;
+  border:2px solid #31435a;
+  border-radius:14px;
+  padding:8px;
+  text-align:center;
+  min-width:0;
+}
+
+.choice.selected{
+  border-color:var(--accent);
+  background:#20384a;
+  box-shadow:0 0 15px #60e5ce55;
+}
+
+.choice svg{
+  width:100%;
+  max-height:120px;
+  display:block;
+}
+
+.choice strong{
+  display:block;
+  font-size:14px;
+}
+
+.choice small{font-size:12px}
+
 input,select{
   width:100%;
   background:#0e1929;
   color:var(--ink);
   border:1px solid var(--line);
   border-radius:10px;
-  padding:10px
+  padding:10px;
 }
+
 label{
   display:block;
   margin:8px 0;
   color:var(--muted);
-  font-size:14px
+  font-size:14px;
 }
-.row{display:flex;gap:10px;align-items:center}
-.row>*{flex:1}
-.stack{display:grid;gap:9px}
+
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.row>*{
+  flex:1;
+  min-width:0;
+}
+
+.stack{
+  display:grid;
+  gap:9px;
+}
+
 .hidden{display:none!important}
+
+/* 戰鬥區域 */
+
 .arena{
   position:relative;
   overflow:hidden;
-  background:radial-gradient(ellipse at bottom,#244d6b,#101829 70%);
+  background:radial-gradient(
+    ellipse at bottom,#244d6b,#101829 70%
+  );
   border-radius:16px;
-  padding:12px 8px
+  padding:14px 8px;
 }
+
 .fighters{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:20px
+  gap:20px;
 }
+
 .fighter{
   min-width:0;
   text-align:center;
-  position:relative
-}
-.fighter svg{
-  width:100%;
-  max-width:190px;
-  display:block;
-  margin:auto;
-  animation:idle 1.8s ease-in-out infinite;
-  transform-origin:center bottom
-}
-.fighter:nth-child(2) svg{animation-delay:-.8s}
-.hp{
-  height:12px;
-  background:#0b1323;
-  border:1px solid #48627a;
-  border-radius:20px;
-  overflow:hidden;
-  margin:5px 0
-}
-.hp i{
-  display:block;
-  height:100%;
-  background:linear-gradient(90deg,#12a67f,#7ef3a7);
-  transition:width .35s
-}
-.fighter:nth-child(2) .hp i{
-  background:linear-gradient(90deg,#e85d65,#ffb07b)
-}
-.names{
-  display:flex;
-  justify-content:space-between;
-  gap:4px;
-  font-size:14px
-}
-.names b:first-child{
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap
-}
-.combo{color:#ffd271;font-size:13px}
-.versus{
-  position:absolute;
-  left:50%;
-  top:55%;
-  transform:translate(-50%,-50%);
-  font-weight:900;
-  font-style:italic;
-  color:#ffe29a;
-  z-index:1;
-  font-size:25px
-}
-.effect{
-  position:absolute;
-  left:50%;
-  top:54%;
-  font-size:52px;
-  pointer-events:none;
-  z-index:5;
-  animation:burst .7s both
-}
-.hurt svg{animation:hurt .45s both!important}
-.strike svg{animation:strike .45s both!important}
-.fighter:nth-child(2).strike svg{
-  animation:strikeR .45s both!important
-}
-.damage{
-  position:absolute;
-  top:35%;
-  left:50%;
-  color:#ff9c9c;
-  font-size:26px;
-  font-weight:900;
-  animation:damage .8s both;
-  z-index:3
-}
-.meta{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:var(--muted);
-  font-size:14px
-}
-.clock{color:#ffda75;font-weight:800}
-.timebar{
-  height:5px;
-  background:#0b1220;
-  border-radius:10px;
-  overflow:hidden;
-  margin:8px 0
-}
-.timebar i{
-  display:block;
-  height:100%;
-  background:#ffd271
-}
-.question{
-  font-size:19px;
-  font-weight:700;
-  margin:12px 0;
-  white-space:pre-wrap
-}
-.options{display:grid;gap:9px}
-.options button{
-  text-align:left;
-  background:#101c2c;
-  min-height:49px
-}
-.options button.selected{
-  border-color:#ffdc78;
-  background:#4c442c
-}
-.options button.correct{
-  background:#194a3c;
-  border-color:#66e7ad
-}
-.options button.wrong{
-  background:#512c38;
-  border-color:#ff8895
-}
-.status{
-  min-height:24px;
-  color:#ffd78b;
-  margin:8px 0;
-  font-size:14px
-}
-.result{
-  text-align:center;
-  font-size:32px;
-  font-weight:900;
-  color:var(--accent)
-}
-.stat{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  text-align:center;
-  margin:14px 0
-}
-.stat div{
-  background:#101b2c;
-  border-radius:12px;
-  padding:8px
-}
-.stat b{
-  display:block;
-  font-size:23px;
-  color:var(--accent)
-}
-.review{
-  border-top:1px solid var(--line);
-  padding:10px 0
-}
-.review b{color:#ffb2aa}
-.roomcode{
-  font-size:36px;
-  letter-spacing:5px;
-  font-weight:900;
-  color:var(--accent);
-  text-align:center
-}
-.warn{font-size:13px;color:#ffd78b}
-.foot{
-  text-align:center;
-  font-size:12px;
-  color:var(--muted);
-  padding:12px
-}
-.tag{
-  display:inline-block;
-  background:#293d54;
-  border-radius:20px;
-  padding:3px 10px;
-  font-size:12px
-}
-.error{
-  color:#ffacac;
-  white-space:pre-wrap
-}
-
-@keyframes idle{
-  50%{transform:translateY(-5px) scale(1.025)}
-}
-@keyframes strike{
-  50%{transform:translateX(24px) rotate(7deg)}
-}
-@keyframes strikeR{
-  50%{transform:translateX(-24px) rotate(-7deg)}
-}
-@keyframes hurt{
-  25%,75%{
-    transform:translateX(8px);
-    filter:brightness(1.8)
-  }
-  50%{transform:translateX(-8px)}
-}
-@keyframes burst{
-  0%{
-    transform:translate(-50%,-50%) scale(.25);
-    opacity:0
-  }
-  35%{opacity:1}
-  100%{
-    transform:translate(-50%,-90%) scale(1.8);
-    opacity:0
-  }
-}
-@keyframes damage{
-  to{transform:translate(-50%,-40px);opacity:0}
-  from{transform:translate(-50%,0);opacity:1}
+  position:relative;
 }
 
 .avatar{
   position:relative;
   max-width:190px;
   margin:auto;
-  isolation:isolate
+  isolation:isolate;
 }
-.avatar svg{position:relative;z-index:2}
+
+.avatar svg{
+  position:relative;
+  z-index:2;
+  display:block;
+  width:100%;
+  animation:idle 1.8s ease-in-out infinite;
+  transform-origin:center bottom;
+}
+
+.fighter:nth-child(2) svg{
+  animation-delay:-.8s;
+}
+
+.names{
+  display:flex;
+  justify-content:space-between;
+  gap:4px;
+  font-size:14px;
+}
+
+.names b:first-child{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.hp{
+  height:13px;
+  background:#0b1323;
+  border:1px solid #48627a;
+  border-radius:20px;
+  overflow:hidden;
+  margin:6px 0;
+}
+
+.hp i{
+  display:block;
+  height:100%;
+  background:linear-gradient(
+    90deg,#12a67f,#7ef3a7
+  );
+  transition:width .35s;
+}
+
+.fighter:nth-child(2) .hp i{
+  background:linear-gradient(
+    90deg,#e85d65,#ffb07b
+  );
+}
+
+.combo{
+  color:#ffd271;
+  font-size:13px;
+}
+
+.versus{
+  position:absolute;
+  left:50%;
+  top:58%;
+  transform:translate(-50%,-50%);
+  color:#ffe29a;
+  font-size:24px;
+  font-style:italic;
+  font-weight:900;
+  z-index:4;
+}
+
+/* 蓄能光暈 */
+
 .aura{
   position:absolute;
   inset:8% 9%;
   border-radius:50%;
   pointer-events:none;
   opacity:0;
-  z-index:0
+  z-index:0;
 }
+
 .aura.active{
-  opacity:min(.95,calc(.22 + var(--power)*.075));
+  opacity:var(--opacity);
   background:radial-gradient(
-    ellipse,
-    color-mix(in srgb,var(--aura) 75%,transparent) 8%,
-    transparent 69%
+    ellipse,var(--aura),transparent 72%
   );
   box-shadow:
-    0 0 calc(7px + 5px*var(--power)) var(--aura),
-    inset 0 0 calc(4px + 4px*var(--power)) var(--aura);
-  animation:auraPulse 1.2s ease-in-out infinite
+    0 0 var(--glow) var(--aura),
+    inset 0 0 var(--glow) var(--aura);
+  animation:auraPulse 1.2s ease-in-out infinite;
 }
+
 .aura.ready:after{
   content:"";
   position:absolute;
-  inset:-5%;
+  inset:-6%;
   border:2px dashed var(--aura);
   border-radius:50%;
-  animation:spin 5s linear infinite
+  animation:spin 5s linear infinite;
 }
+
 .charge-dots{
   display:flex;
   justify-content:center;
   align-items:center;
   gap:5px;
-  height:19px;
+  height:20px;
   color:#ffda75;
-  font-size:12px
+  font-size:12px;
 }
+
 .charge-dots i{
-  display:block;
-  width:11px;
+  width:13px;
   height:7px;
   border-radius:3px;
-  background:#405069
+  background:#405069;
 }
+
 .charge-dots i.lit{
   background:#ffdb76;
-  box-shadow:0 0 7px #ffdb76
+  box-shadow:0 0 9px #ffdb76;
 }
+
+/* 護盾 */
+
 .shield-orb{
   position:absolute;
   inset:2% 1%;
@@ -397,39 +327,54 @@ label{
     0 0 14px #42dcff,
     inset 0 0 15px #42dcff50;
   z-index:3;
-  pointer-events:none
+  pointer-events:none;
+  animation:shieldPulse 1.6s infinite;
 }
+
 .shield-label{
-  font-size:12px;
   color:#8ceaff;
-  min-height:19px
+  min-height:20px;
+  font-size:12px;
 }
+
+/* 技能面板 */
+
 .skill-panel{
-  margin:10px 0;
+  margin:12px 0;
   padding:12px;
   border:1px solid #e9bf64;
   border-radius:14px;
-  background:#332e26
+  background:#332e26;
 }
-.skill-panel h3{margin:0;color:#ffe09a}
+
+.skill-panel h3{
+  color:#ffe09a;
+  text-align:center;
+}
+
 .skill-panel .row{margin:8px 0}
+
 .skill-panel button{
-  padding:9px 5px;
-  font-size:14px
+  padding:10px 4px;
+  font-size:14px;
 }
+
 .skill-panel button small{
   display:block;
   font-weight:400;
-  font-size:11px
+  font-size:11px;
 }
-.skill-panel .shield-btn{
+
+.shield-btn{
   background:#164b63;
-  border-color:#65dfff
+  border-color:#65dfff;
 }
-.skill-panel .crit-btn{
+
+.crit-btn{
   background:#713b31;
-  border-color:#ff9d6c
+  border-color:#ff9d6c;
 }
+
 .skill-fx{
   position:absolute;
   left:50%;
@@ -440,35 +385,282 @@ label{
   white-space:nowrap;
   z-index:6;
   text-shadow:0 1px 5px #000;
-  animation:skillPop 1.5s both
+  animation:skillPop 1.5s both;
 }
-.critical{
+
+/* 攻擊動畫 */
+
+.effect{
+  position:absolute;
+  left:50%;
+  top:55%;
+  font-size:48px;
+  pointer-events:none;
+  z-index:7;
+  animation:burst .75s both;
+}
+
+.effect.critical{
   font-size:62px;
-  filter:drop-shadow(0 0 15px #ffb441)
+  filter:drop-shadow(0 0 15px #ffb441);
 }
-@keyframes auraPulse{
+
+.hurt svg{
+  animation:hurt .45s both!important;
+}
+
+.strike svg{
+  animation:strike .45s both!important;
+}
+
+.fighter:nth-child(2).strike svg{
+  animation:strikeR .45s both!important;
+}
+
+.damage{
+  position:absolute;
+  top:35%;
+  left:50%;
+  color:#ff9c9c;
+  font-size:28px;
+  font-weight:900;
+  animation:damage .8s both;
+  z-index:8;
+  text-shadow:0 2px 6px #000;
+}
+
+/* 題目區 */
+
+.meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:14px;
+  gap:5px;
+}
+
+.clock{
+  color:#ffda75;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.timebar{
+  height:6px;
+  background:#0b1220;
+  border-radius:10px;
+  overflow:hidden;
+  margin:8px 0;
+}
+
+.timebar i{
+  display:block;
+  width:100%;
+  height:100%;
+  background:#ffd271;
+}
+
+.question{
+  font-size:19px;
+  font-weight:700;
+  margin:14px 0;
+  white-space:pre-wrap;
+}
+
+.options{
+  display:grid;
+  gap:9px;
+}
+
+.options button{
+  text-align:left;
+  background:#101c2c;
+  min-height:49px;
+}
+
+.options button.selected{
+  border-color:#ffdc78;
+  background:#4c442c;
+}
+
+.options button.correct{
+  background:#194a3c;
+  border-color:#66e7ad;
+  opacity:1;
+}
+
+.options button.wrong{
+  background:#512c38;
+  border-color:#ff8895;
+  opacity:1;
+}
+
+.status{
+  min-height:24px;
+  color:#ffd78b;
+  margin:10px 0;
+  font-size:14px;
+}
+
+/* 結果及錯題診斷 */
+
+.result{
+  text-align:center;
+  font-size:32px;
+  font-weight:900;
+  color:var(--accent);
+}
+
+.stat{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  text-align:center;
+  margin:14px 0;
+}
+
+.stat div{
+  background:#101b2c;
+  border-radius:12px;
+  padding:8px;
+}
+
+.stat b{
+  display:block;
+  font-size:23px;
+  color:var(--accent);
+}
+
+.review{
+  border-top:1px solid var(--line);
+  padding:10px 0;
+}
+
+.review b{color:#ffb2aa}
+
+.diagnostic{
+  margin:10px 0;
+}
+
+.diagnostic-bar{
+  height:8px;
+  background:#0c1626;
+  border-radius:8px;
+  overflow:hidden;
+  margin-top:5px;
+}
+
+.diagnostic-bar i{
+  display:block;
+  height:100%;
+  border-radius:8px;
+}
+
+.roomcode{
+  font-size:36px;
+  letter-spacing:5px;
+  font-weight:900;
+  color:var(--accent);
+  text-align:center;
+}
+
+.warn{
+  font-size:13px;
+  color:#ffd78b;
+}
+
+.error{
+  color:#ffacac;
+  white-space:pre-wrap;
+}
+
+.foot{
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  padding:12px;
+}
+
+/* 動畫設定 */
+
+@keyframes idle{
   50%{
-    transform:scale(1.1);
-    filter:brightness(1.35)
+    transform:translateY(-5px) scale(1.025);
   }
 }
+
+@keyframes strike{
+  50%{
+    transform:translateX(24px) rotate(7deg);
+  }
+}
+
+@keyframes strikeR{
+  50%{
+    transform:translateX(-24px) rotate(-7deg);
+  }
+}
+
+@keyframes hurt{
+  25%,75%{
+    transform:translateX(8px);
+    filter:brightness(1.8);
+  }
+  50%{
+    transform:translateX(-8px);
+  }
+}
+
+@keyframes burst{
+  0%{
+    transform:translate(-50%,-50%) scale(.25);
+    opacity:0;
+  }
+  35%{opacity:1}
+  100%{
+    transform:translate(-50%,-90%) scale(1.8);
+    opacity:0;
+  }
+}
+
+@keyframes damage{
+  from{
+    transform:translate(-50%,0);
+    opacity:1;
+  }
+  to{
+    transform:translate(-50%,-40px);
+    opacity:0;
+  }
+}
+
+@keyframes auraPulse{
+  50%{
+    transform:scale(1.12);
+    filter:brightness(1.4);
+  }
+}
+
+@keyframes shieldPulse{
+  50%{
+    box-shadow:0 0 25px #42dcff;
+  }
+}
+
 @keyframes spin{
   to{transform:rotate(360deg)}
 }
+
 @keyframes skillPop{
-  0%{
-    opacity:0;
-    transform:translate(-50%,8px)
-  }
-  20%,75%{
-    opacity:1;
-    transform:translate(-50%,0)
-  }
+  0%{opacity:0}
+  20%,75%{opacity:1}
   100%{
     opacity:0;
-    transform:translate(-50%,-15px)
+    transform:translate(-50%,-25px);
   }
 }
+
 @media(max-width:420px){
   main{padding:10px}
   .panel{padding:12px}
@@ -476,38 +668,55 @@ label{
   .choice{padding:5px}
   .choice strong{font-size:13px}
   .choice small{font-size:11px}
+  .question{font-size:17px}
 }
+
 @media(prefers-reduced-motion:reduce){
   *{
     animation-duration:.01ms!important;
-    transition-duration:.01ms!important
+    transition-duration:.01ms!important;
   }
 }
 </style>
 </head>
 
 <body>
+
 <main>
 
 <header>
-  <div class="tag">SCIENCE ARENA · 化學競技場</div>
+  <div class="tag">
+    SCIENCE ARENA · 化學競技場
+  </div>
   <h1>化學大亂鬥</h1>
-  <small>知識就是你的攻擊力 · 蓄能技能版 v2</small>
+  <small>
+    知識就是你的攻擊力 · 蓄能技能版
+  </small>
 </header>
 
-<section id="home" class="panel">
-  <h2>01　選擇你的戰鬥夥伴</h2>
-  <div id="characters" class="grid"></div>
-  <p id="characterInfo" class="muted" aria-live="polite"></p>
+<!-- 主選單 -->
 
-  <h2 style="margin-top:20px">02　設定對戰</h2>
+<section id="home" class="panel">
+
+  <h2>01　選擇你的戰鬥夥伴</h2>
+
+  <div id="characters" class="grid"></div>
+
+  <p id="characterInfo" class="muted"></p>
+
+  <h2 style="margin-top:22px">
+    02　設定對戰
+  </h2>
 
   <label>
     玩家暱稱
-    <input id="nickname" maxlength="16" value="化學勇者">
+    <input id="nickname"
+      maxlength="16"
+      value="化學勇者">
   </label>
 
   <div class="row">
+
     <label>
       題目難度
       <select id="level">
@@ -517,6 +726,7 @@ label{
         <option value="大考">大考</option>
       </select>
     </label>
+
     <label>
       電腦難度
       <select id="botLevel">
@@ -525,46 +735,82 @@ label{
         <option value="hard">困難</option>
       </select>
     </label>
+
   </div>
 
   <div class="stack">
-    <button id="solo" class="primary">⚔ 電腦對戰</button>
-    <button id="create">建立好友房間</button>
+
+    <button id="solo" class="primary">
+      ⚔️ 電腦對戰
+    </button>
+
+    <button id="create">
+      建立好友房間
+    </button>
+
     <div class="row">
-      <input id="roomInput" inputmode="numeric"
-        maxlength="6" placeholder="六位數房號"
-        aria-label="房號">
-      <button id="join">加入好友房間</button>
+
+      <input id="roomInput"
+        inputmode="numeric"
+        maxlength="6"
+        placeholder="六位數房號">
+
+      <button id="join">
+        加入好友房間
+      </button>
+
     </div>
+
   </div>
 
   <p id="bankStatus" class="muted"></p>
-  <p id="homeError" class="error" role="alert"></p>
+
+  <p id="homeError" class="error"></p>
+
   <p class="warn">
-    連對 3 題可選護盾、爆擊或保留蓄能。
-    好友對戰需先設定 Firebase；電腦對戰不需帳號。
+    連續答對三題可以選擇護盾或爆擊，
+    也可以保留蓄能，持續增強角色氣場。
   </p>
+
 </section>
 
+<!-- 好友房間 -->
+
 <section id="waiting" class="panel hidden">
+
   <h2>等待好友加入</h2>
+
   <div id="roomCode" class="roomcode"></div>
-  <p class="muted">請對方輸入相同房號。</p>
+
+  <p class="muted">
+    請好友輸入相同的六位數房號。
+  </p>
+
   <div class="row">
     <button id="copyRoom">複製房號</button>
     <button id="cancel">離開房間</button>
   </div>
+
   <p id="waitError" class="error"></p>
+
 </section>
+
+<!-- 戰鬥畫面 -->
 
 <section id="battle" class="hidden">
 
   <div class="panel arena" id="arena">
+
     <div class="fighters">
+
       <div class="fighter" id="fighter0"></div>
+
       <div class="fighter" id="fighter1"></div>
+
     </div>
+
     <span class="versus">VS</span>
+
   </div>
 
   <div class="panel">
@@ -579,52 +825,2616 @@ label{
     </div>
 
     <div id="question" class="question"></div>
+
     <div id="options" class="options"></div>
 
-    <div id="skillPanel" class="skill-panel hidden">
+    <div id="skillPanel"
+      class="skill-panel hidden">
+
       <h3>⚡ 技能就緒</h3>
+
       <p id="skillHint" class="muted"></p>
+
       <div class="row">
-        <button id="skillShield" class="shield-btn">
-          🛡 護盾
-          <small>減傷 50% · 3 回合</small>
+
+        <button id="skillShield"
+          class="shield-btn">
+          🛡️ 護盾
+          <small>減傷50%・3回合</small>
         </button>
-        <button id="skillCrit" class="crit-btn">
+
+        <button id="skillCrit"
+          class="crit-btn">
           💥 爆擊
-          <small>2 倍傷害 · 破盾</small>
+          <small>2倍攻擊・破盾</small>
         </button>
+
         <button id="skillHold">
           保留
           <small>繼續蓄能</small>
         </button>
+
       </div>
+
     </div>
 
-    <div id="status" class="status" aria-live="polite"></div>
+    <div id="status" class="status"></div>
+
     <button id="quit">離開對戰</button>
+
   </div>
 
 </section>
 
+<!-- 結果畫面 -->
+
 <section id="end" class="panel hidden">
+
   <div id="result" class="result"></div>
+
   <p id="score" style="text-align:center"></p>
+
   <div id="stats" class="stat"></div>
+
   <h2>學習診斷</h2>
+
   <div id="diagnosis"></div>
-  <h2 style="margin-top:16px">錯題回顧</h2>
+
+  <h2 style="margin-top:20px">
+    錯題回顧
+  </h2>
+
   <div id="reviews"></div>
-  <button id="again" class="primary"
+
+  <button id="again"
+    class="primary"
     style="width:100%;margin-top:12px">
     返回角色選擇
   </button>
+
 </section>
 
 <footer class="foot">
-  CHEMISTRY BATTLE · 教學用原型
+  CHEMISTRY BATTLE · 化學大亂鬥 v2.0
 </footer>
 
 </main>
-<script src="battle.js"></script>
+
+<script>
+
+/* =====================================
+   01. 遊戲參數
+===================================== */
+
+const CONFIG = {
+  maxHP:100,
+  attack:10,
+  fastBonus:5,
+  wrongDamage:5,
+  skillCharge:3,
+  criticalMultiplier:2,
+  shieldReduction:0.5,
+  shieldRounds:3,
+  questionTime:20000,
+  skillTime:8000,
+  feedbackTime:2800,
+  maxQuestions:15
+};
+
+/*
+好友對戰 Firebase 設定。
+
+只玩電腦對戰時保持 null 即可。
+
+設定 Firebase 後替換成：
+
+const FIREBASE_CONFIG = {
+  apiKey:"你的API_KEY",
+  authDomain:"你的AUTH_DOMAIN",
+  databaseURL:"你的DATABASE_URL",
+  projectId:"你的PROJECT_ID",
+  appId:"你的APP_ID"
+};
+*/
+
+const FIREBASE_CONFIG = null;
+
+
+/* =====================================
+   02. 角色資料
+===================================== */
+
+const CHARACTERS = [
+  {
+    id:"dragon",
+    name:"烈焰龍",
+    type:"火焰系",
+    color:"#ef633c",
+    light:"#ffd59a",
+    symbol:"🔥",
+    skill:"烈焰爆擊"
+  },
+  {
+    id:"fox",
+    name:"寒冰狐",
+    type:"冰霜系",
+    color:"#429bdc",
+    light:"#d9f4ff",
+    symbol:"❄️",
+    skill:"極地冰刃"
+  },
+  {
+    id:"cat",
+    name:"雷霆貓",
+    type:"雷電系",
+    color:"#d5a520",
+    light:"#fff0a1",
+    symbol:"⚡",
+    skill:"雷霆一擊"
+  },
+  {
+    id:"slime",
+    name:"劇毒史萊姆",
+    type:"毒液系",
+    color:"#8954c7",
+    light:"#dfbaff",
+    symbol:"🟣",
+    skill:"毒液衝擊"
+  },
+  {
+    id:"rock",
+    name:"岩石巨獸",
+    type:"岩石系",
+    color:"#8b7866",
+    light:"#d9c7a8",
+    symbol:"🪨",
+    skill:"巨石重擊"
+  },
+  {
+    id:"robot",
+    name:"量子機器人",
+    type:"科技系",
+    color:"#199a92",
+    light:"#a7fff2",
+    symbol:"⚛️",
+    skill:"能量光束"
+  }
+];
+
+
+/* =====================================
+   03. 化學題庫
+
+   answer:0 代表 A
+   answer:1 代表 B
+   answer:2 代表 C
+   answer:3 代表 D
+
+   之後可直接在這裡新增題目。
+===================================== */
+
+const QUESTION_BANK = [
+
+  {
+    id:"C01",
+    level:"簡單",
+    topic:"物質組成",
+    question:"下列何者為元素？",
+    options:[
+      "水","氧氣","食鹽","二氧化碳"
+    ],
+    answer:1,
+    explanation:"氧氣只由氧元素組成，其餘為化合物。"
+  },
+
+  {
+    id:"C02",
+    level:"簡單",
+    topic:"酸鹼",
+    question:"下列哪一種 0.1 M 水溶液的 pH 最大？",
+    options:[
+      "NaCl","HCl","NaOH","NH₄Cl"
+    ],
+    answer:2,
+    explanation:"NaOH 為強鹼，提供 OH⁻，pH 最大。"
+  },
+
+  {
+    id:"C03",
+    level:"簡單",
+    topic:"氧化還原",
+    question:"氧化反應中，物質會如何變化？",
+    options:[
+      "獲得電子",
+      "失去電子",
+      "質子數必減少",
+      "中子數必增加"
+    ],
+    answer:1,
+    explanation:"氧化指失去電子，氧化數升高。"
+  },
+
+  {
+    id:"C04",
+    level:"簡單",
+    topic:"化學計量",
+    question:"1 mol H₂O 約有多少克？",
+    options:[
+      "2 g","16 g","18 g","20 g"
+    ],
+    answer:2,
+    explanation:"H₂O 的莫耳質量約為 18 g/mol。"
+  },
+
+  {
+    id:"C05",
+    level:"簡單",
+    topic:"反應速率",
+    question:"催化劑如何加快化學反應？",
+    options:[
+      "提供活化能較低的反應路徑",
+      "增加反應熱",
+      "改變平衡常數",
+      "增加生成物的能量"
+    ],
+    answer:0,
+    explanation:"催化劑提供活化能較低的反應路徑，不改變平衡常數。"
+  },
+
+  {
+    id:"C06",
+    level:"基礎",
+    topic:"酸鹼",
+    question:"25°C 時，0.001 M HCl 水溶液的 pH 約為何？",
+    options:[
+      "1","2","3","11"
+    ],
+    answer:2,
+    explanation:"pH≈−log(10⁻³)=3。"
+  },
+
+  {
+    id:"C07",
+    level:"基礎",
+    topic:"化學計量",
+    question:"2H₂ + O₂ → 2H₂O。若 4 mol H₂ 完全反應，需要多少 mol O₂？",
+    options:[
+      "1 mol","2 mol","4 mol","8 mol"
+    ],
+    answer:1,
+    explanation:"H₂ 與 O₂ 的係數比為 2：1。"
+  },
+
+  {
+    id:"C08",
+    level:"基礎",
+    topic:"氧化還原",
+    question:"Zn + Cu²⁺ → Zn²⁺ + Cu 中，還原劑為何？",
+    options:[
+      "Zn","Cu²⁺","Zn²⁺","Cu"
+    ],
+    answer:0,
+    explanation:"Zn 失去電子而被氧化，因此是還原劑。"
+  },
+
+  {
+    id:"C09",
+    level:"基礎",
+    topic:"化學平衡",
+    question:"N₂(g)+3H₂(g) ⇌ 2NH₃(g)，恆溫下縮小容器體積，平衡如何移動？",
+    options:[
+      "向左","向右","不移動","無法判斷"
+    ],
+    answer:1,
+    explanation:"平衡偏向氣體莫耳數較少的一側。"
+  },
+
+  {
+    id:"C10",
+    level:"基礎",
+    topic:"物質組成",
+    question:"²³Na 的原子序為 11，其中有幾個中子？",
+    options:[
+      "11","12","23","34"
+    ],
+    answer:1,
+    explanation:"中子數=質量數−原子序=23−11=12。"
+  },
+
+  {
+    id:"C11",
+    level:"大考",
+    topic:"酸鹼",
+    question:"25°C 時，混合 50 mL 0.10 M HCl 與 50 mL 0.08 M NaOH，假設體積可加成，pH 約為何？",
+    options:[
+      "1","2","7","12"
+    ],
+    answer:1,
+    explanation:"過量 H⁺ 為 0.001 mol，總體積 0.100 L，因此 pH≈2。"
+  },
+
+  {
+    id:"C12",
+    level:"大考",
+    topic:"化學平衡",
+    question:"恆溫下 A(g) ⇌ 2B(g)，Kc=4。若 [A]=1 M、[B]=1 M，反應趨向何方？",
+    options:[
+      "正向","逆向","已達平衡","無法判斷"
+    ],
+    answer:0,
+    explanation:"Qc=1，小於 Kc=4，因此反應向正向進行。"
+  },
+
+  {
+    id:"C13",
+    level:"大考",
+    topic:"氧化還原",
+    question:"酸性溶液中 MnO₄⁻ 還原為 Mn²⁺，每 mol MnO₄⁻ 接受多少 mol 電子？",
+    options:[
+      "2 mol","3 mol","5 mol","7 mol"
+    ],
+    answer:2,
+    explanation:"Mn 的氧化數由 +7 降至 +2，因此接受 5 個電子。"
+  },
+
+  {
+    id:"C14",
+    level:"大考",
+    topic:"化學計量",
+    question:"將 5.85 g NaCl（58.5 g/mol）配成 250 mL 溶液，莫耳濃度為何？",
+    options:[
+      "0.10 M","0.25 M","0.40 M","2.50 M"
+    ],
+    answer:2,
+    explanation:"莫耳數為 0.100 mol，除以 0.250 L 得 0.40 M。"
+  },
+
+  {
+    id:"C15",
+    level:"大考",
+    topic:"物質組成",
+    question:"某化合物含 C 40.0%、H 6.7%、O 53.3%（質量百分比），最簡式為何？",
+    options:[
+      "CH₂O","C₂H₂O","CHO₂","C₂H₄O"
+    ],
+    answer:0,
+    explanation:"各元素質量除以原子量後，最簡莫耳比為 1：2：1。"
+  }
+
+];
+
+
+/* =====================================
+   04. 基本工具與遊戲狀態
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? "").replace(
+  /[&<>"']/g,
+  c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c])
+);
+
+let chosen = "dragon";
+let state = null;
+let mode = "";
+let me = 0;
+
+let db = null;
+let uid = null;
+let room = null;
+let roomCode = "";
+let offset = 0;
+let busy = false;
+let starting = false;
+
+let botTimer = null;
+let botSkillTimer = null;
+let botSkillRound = -1;
+
+let lastRound = -1;
+let lastResult = -1;
+
+const now = () => Date.now() +
+  (mode==="friend" ? offset : 0);
+
+function show(id){
+  ["home","waiting","battle","end"]
+    .forEach(k => {
+      $(k).classList.toggle(
+        "hidden",k!==id
+      );
+    });
+}
+
+function character(id){
+  return CHARACTERS.find(c=>c.id===id)
+    || CHARACTERS[0];
+}
+
+function shuffle(array){
+
+  const a = [...array];
+
+  for(let i=a.length-1;i>0;i--){
+
+    const j=Math.floor(Math.random()*(i+1));
+
+    [a[i],a[j]]=[a[j],a[i]];
+
+  }
+
+  return a;
+}
+
+function sampleQuestions(){
+
+  const level=$("level").value;
+
+  const bank=QUESTION_BANK.filter(
+    q=>level==="all" || q.level===level
+  );
+
+  if(!bank.length){
+    throw Error("此難度沒有題目");
+  }
+
+  return shuffle(bank).slice(
+    0,CONFIG.maxQuestions
+  );
+}
+
+
+/* =====================================
+   05. SVG 角色圖形
+===================================== */
+
+function svg(id){
+
+  const c=character(id);
+  const f=c.color;
+  const l=c.light;
+
+  let shape="";
+  let y=48;
+
+  switch(c.id){
+
+    case "dragon":
+
+      shape=`
+        <path d="M35 64 8 38 12 77 39 85
+        M85 64 112 38 108 77 81 85"
+        fill="#a52c27" stroke="${f}"
+        stroke-width="3"/>
+
+        <path d="M39 32 29 8 50 24
+        M72 25 91 8 82 36"
+        fill="#e8bd83"/>
+
+        <ellipse cx="60" cy="75"
+        rx="30" ry="27" fill="${f}"/>
+
+        <ellipse cx="60" cy="79"
+        rx="19" ry="21" fill="${l}"/>
+
+        <rect x="31" y="23"
+        width="58" height="51"
+        rx="23" fill="${f}"/>
+
+        <ellipse cx="60" cy="58"
+        rx="23" ry="12" fill="#f7b17a"/>
+      `;
+
+      break;
+
+    case "fox":
+
+      shape=`
+        <path d="M32 45 20 8 52 30
+        M68 30 100 8 88 45"
+        fill="${f}" stroke="${l}"
+        stroke-width="3"/>
+
+        <path d="M75 96 Q112 96 112 56
+        Q88 66 75 96" fill="${l}"/>
+
+        <ellipse cx="60" cy="77"
+        rx="25" ry="25" fill="${f}"/>
+
+        <path d="M20 46 60 26 100 46
+        85 65 60 82 35 65Z"
+        fill="${f}"/>
+
+        <path d="M25 51 60 62 95 51
+        60 82Z" fill="${l}"/>
+      `;
+
+      break;
+
+    case "cat":
+
+      shape=`
+        <path d="M30 40 25 8 52 31
+        M68 31 95 8 90 40"
+        fill="${f}" stroke="${l}"
+        stroke-width="2"/>
+
+        <path d="M85 90 110 67
+        99 58 113 40"
+        stroke="${f}" stroke-width="9"
+        fill="none" stroke-linecap="round"/>
+
+        <ellipse cx="60" cy="78"
+        rx="26" ry="24" fill="${f}"/>
+
+        <circle cx="60" cy="51"
+        r="34" fill="${f}"/>
+
+        <ellipse cx="60" cy="66"
+        rx="20" ry="13" fill="${l}"/>
+
+        <path d="M60 20 49 39 61 39
+        54 50 75 30 62 30Z"
+        fill="#fff7b8"/>
+      `;
+
+      break;
+
+    case "slime":
+
+      y=63;
+
+      shape=`
+        <path d="M12 83 Q10 60 31 45
+        Q39 14 60 19 Q81 14 91 45
+        Q113 60 108 83 Q101 101 60 101
+        Q19 101 12 83Z"
+        fill="${f}" stroke="${l}"
+        stroke-width="2"/>
+
+        <ellipse cx="40" cy="37"
+        rx="11" ry="6" fill="${l}"
+        opacity=".8"
+        transform="rotate(-30 40 37)"/>
+
+        <circle cx="80" cy="81"
+        r="9" fill="${l}" opacity=".35"/>
+      `;
+
+      break;
+
+    case "rock":
+
+      shape=`
+        <path d="M34 44 10 51 6 83
+        25 96 44 76
+        M86 44 110 51 114 83
+        95 96 76 76"
+        fill="${f}" stroke="${l}"
+        stroke-width="2"/>
+
+        <path d="M38 60 82 60
+        90 97 30 97Z" fill="${f}"/>
+
+        <path d="M36 18 79 18 95 45
+        80 72 37 72 22 44Z"
+        fill="${f}" stroke="${l}"
+        stroke-width="2"/>
+
+        <path d="M60 18 48 33
+        65 42 55 50 M82 71 69 85"
+        fill="none" stroke="#55473f"
+        stroke-width="3"/>
+      `;
+
+      break;
+
+    case "robot":
+
+      shape=`
+        <path d="M60 22 V8"
+        stroke="${l}" stroke-width="4"/>
+
+        <circle cx="60" cy="8"
+        r="5" fill="${l}"/>
+
+        <rect x="32" y="67"
+        width="56" height="34"
+        rx="11" fill="${f}"/>
+
+        <rect x="15" y="65"
+        width="15" height="30"
+        rx="7" fill="${f}"/>
+
+        <rect x="90" y="65"
+        width="15" height="30"
+        rx="7" fill="${f}"/>
+
+        <rect x="23" y="22"
+        width="74" height="52"
+        rx="17" fill="#95a4b4"
+        stroke="${l}" stroke-width="2"/>
+
+        <rect x="30" y="32"
+        width="60" height="31"
+        rx="12" fill="#10252f"/>
+
+        <circle cx="60" cy="84"
+        r="9" fill="${l}"/>
+      `;
+
+      break;
+
+  }
+
+  return `
+    <svg viewBox="0 0 120 112"
+      aria-hidden="true">
+
+      <ellipse cx="60" cy="103"
+        rx="40" ry="6"
+        fill="#000" opacity=".4"/>
+
+      ${shape}
+
+      <ellipse cx="45" cy="${y}"
+        rx="7" ry="9"
+        fill="${id==="robot"?l:"#17212b"}"/>
+
+      <ellipse cx="75" cy="${y}"
+        rx="7" ry="9"
+        fill="${id==="robot"?l:"#17212b"}"/>
+
+      <circle cx="43" cy="${y-3}"
+        r="2.5" fill="#fff"/>
+
+      <circle cx="73" cy="${y-3}"
+        r="2.5" fill="#fff"/>
+
+      ${id==="robot"?"":`
+        <path d="M52 ${y+15}
+        Q60 ${y+23} 68 ${y+15}"
+        fill="none"
+        stroke="#372c35"
+        stroke-width="2.5"
+        stroke-linecap="round"/>
+      `}
+
+    </svg>
+  `;
+}
+
+
+/* =====================================
+   06. 角色選擇
+===================================== */
+
+function renderCharacters(){
+
+  $("characters").innerHTML=
+    CHARACTERS.map(c=>`
+
+      <button class="choice
+        ${c.id===chosen?"selected":""}"
+        data-id="${c.id}"
+        aria-pressed="${c.id===chosen}">
+
+        ${svg(c.id)}
+
+        <strong>${c.name}</strong>
+
+        <small>${c.type}</small>
+
+      </button>
+
+    `).join("");
+
+  $("characters")
+    .querySelectorAll("button")
+    .forEach(b=>{
+
+      b.onclick=()=>{
+
+        chosen=b.dataset.id;
+
+        renderCharacters();
+
+      };
+
+    });
+
+  const c=character(chosen);
+
+  $("characterInfo").textContent=
+    `${c.symbol} ${c.name}｜專屬技能：${c.skill}｜100 HP`;
+
+}
+
+
+/* =====================================
+   07. 建立戰鬥資料
+===================================== */
+
+function player(id,name,char){
+
+  return {
+    id,
+    name,
+    character:char,
+    hp:CONFIG.maxHP,
+    combo:0,
+    charge:0,
+    shield:0,
+    best:0
+  };
+
+}
+
+function profile(id){
+
+  return player(
+    id,
+    $("nickname").value.trim()||"化學勇者",
+    chosen
+  );
+
+}
+
+function createGame(players,questions,t){
+
+  return {
+    phase:"question",
+    players,
+    questions,
+    round:0,
+    start:t,
+    deadline:t+CONFIG.questionTime,
+    answers:{},
+    history:{}
+  };
+
+}
+
+
+/* =====================================
+   08. 答題與蓄能
+===================================== */
+
+function answer(s,i,choice,t,round){
+
+  if(
+    s.phase!=="question"
+    || s.round!==round
+    || t>=s.deadline
+    || !Number.isInteger(choice)
+    || choice<0 || choice>3
+  ){
+    return;
+  }
+
+  const key="p"+i;
+
+  s.answers=s.answers||{};
+
+  if(s.answers[key])return;
+
+  s.answers[key]={
+    choice,
+    at:t
+  };
+
+  return settleAnswers(s,t);
+
+}
+
+function settleAnswers(s,t){
+
+  if(s.phase!=="question")return s;
+
+  const a=s.answers||{};
+
+  if(
+    !(a.p0&&a.p1)
+    && t<s.deadline
+  ){
+    return s;
+  }
+
+  const q=s.questions[s.round];
+
+  const answers=[
+    a.p0||{choice:-1,at:s.deadline},
+    a.p1||{choice:-1,at:s.deadline}
+  ];
+
+  const correct=answers.map(
+    x=>x.choice===q.answer
+  );
+
+  for(let i=0;i<2;i++){
+
+    const p=s.players[i];
+
+    if(correct[i]){
+
+      p.combo++;
+
+      p.charge++;
+
+      p.best=Math.max(
+        p.best,p.combo
+      );
+
+    }else{
+
+      p.combo=0;
+
+      p.charge=0;
+
+    }
+
+  }
+
+  s.pending={
+    answers,
+    correct
+  };
+
+  s.skills={};
+
+  if(
+    s.players.some(
+      p=>p.charge>=CONFIG.skillCharge
+    )
+  ){
+
+    s.phase="skill";
+
+    s.skillDeadline=t+CONFIG.skillTime;
+
+    return s;
+
+  }
+
+  return resolveCombat(s,t);
+
+}
+
+
+/* =====================================
+   09. 主動技能系統
+===================================== */
+
+function chooseSkill(s,i,skill,t,round){
+
+  if(
+    s.phase!=="skill"
+    || s.round!==round
+    || t>=s.skillDeadline
+    || s.players[i].charge<CONFIG.skillCharge
+    || !["shield","critical","hold"].includes(skill)
+    || s.skills?.["p"+i]
+  ){
+    return;
+  }
+
+  s.skills=s.skills||{};
+
+  s.skills["p"+i]=skill;
+
+  return finishSkills(s,t);
+
+}
+
+function finishSkills(s,t){
+
+  if(s.phase!=="skill")return s;
+
+  const waiting=s.players.some(
+    (p,i)=>
+      p.charge>=CONFIG.skillCharge
+      && !s.skills?.["p"+i]
+  );
+
+  if(waiting && t<s.skillDeadline){
+
+    return s;
+
+  }
+
+  return resolveCombat(s,t);
+
+}
+
+
+/* =====================================
+   10. 核心戰鬥規則
+===================================== */
+
+function resolveCombat(s,t){
+
+  const {
+    answers,
+    correct
+  }=s.pending;
+
+  const damage=[0,0];
+  const blocked=[0,0];
+  const broken=[false,false];
+  const hits=[0,0];
+
+  const skills=s.players.map(
+    (p,i)=>p.charge>=CONFIG.skillCharge
+      ?s.skills?.["p"+i]||"hold"
+      :"hold"
+  );
+
+  // 先啟動護盾，再計算雙方攻擊
+
+  for(let i=0;i<2;i++){
+
+    const p=s.players[i];
+
+    if(skills[i]==="shield"){
+
+      p.shield=CONFIG.shieldRounds;
+
+    }
+
+    // 技能使用後消耗所有蓄能
+
+    if(skills[i]!=="hold"){
+
+      p.charge=0;
+
+    }
+
+  }
+
+  // 同時結算雙方傷害
+
+  for(let i=0;i<2;i++){
+
+    const target=1-i;
+
+    const defender=s.players[target];
+
+    // 答錯或逾時，自身扣血
+
+    if(!correct[i]){
+
+      damage[i]+=CONFIG.wrongDamage;
+
+      continue;
+
+    }
+
+    let attack=CONFIG.attack;
+
+    // 優先答對額外增加攻擊力
+
+    if(
+      !correct[target]
+      || answers[i].at<answers[target].at
+    ){
+
+      attack+=CONFIG.fastBonus;
+
+    }
+
+    // 爆擊：雙倍傷害
+
+    if(skills[i]==="critical"){
+
+      attack*=CONFIG.criticalMultiplier;
+
+      // 爆擊可以直接打破護盾
+      // 本回合承受完整爆擊傷害
+
+      if(defender.shield>0){
+
+        defender.shield=0;
+
+        broken[target]=true;
+
+      }
+
+    }else if(defender.shield>0){
+
+      // 普通攻擊減傷50%
+      // 小數傷害向上取整
+
+      const reduced=Math.ceil(
+        attack*CONFIG.shieldReduction
+      );
+
+      blocked[target]=attack-reduced;
+
+      attack=reduced;
+
+    }
+
+    hits[i]=attack;
+
+    damage[target]+=attack;
+
+  }
+
+  const shieldBefore=s.players.map(
+    p=>p.shield
+  );
+
+  // 扣除血量及護盾持續回合
+
+  for(let i=0;i<2;i++){
+
+    const p=s.players[i];
+
+    p.hp=Math.max(
+      0,p.hp-damage[i]
+    );
+
+    p.shield=Math.max(
+      0,p.shield-1
+    );
+
+  }
+
+  s.history=s.history||{};
+
+  s.history["r"+s.round]={
+    answers,
+    correct,
+    damage,
+    skills,
+    blocked,
+    broken,
+    hits,
+    shieldBefore
+  };
+
+  delete s.pending;
+
+  delete s.skills;
+
+  delete s.skillDeadline;
+
+  s.phase="feedback";
+
+  s.next=t+CONFIG.feedbackTime;
+
+  return s;
+
+}
+
+
+/* =====================================
+   11. 回合切換
+===================================== */
+
+function nextRound(s,t){
+
+  if(
+    s.phase!=="feedback"
+    || t<s.next
+  ){
+    return s;
+  }
+
+  if(
+    s.players.some(p=>p.hp<=0)
+    || s.round+1>=s.questions.length
+  ){
+
+    s.phase="end";
+
+    return s;
+
+  }
+
+  s.round++;
+
+  s.phase="question";
+
+  s.answers={};
+
+  s.start=t;
+
+  s.deadline=t+CONFIG.questionTime;
+
+  return s;
+
+}
+
+
+/* =====================================
+   12. 電腦對戰
+===================================== */
+
+function startSolo(){
+
+  detach();
+
+  mode="solo";
+
+  me=0;
+
+  const opponents=CHARACTERS.filter(
+    c=>c.id!==chosen
+  );
+
+  const botCharacter=opponents[
+    Math.floor(
+      Math.random()*opponents.length
+    )
+  ].id;
+
+  state=createGame(
+    [
+      profile("human"),
+      player(
+        "bot",
+        "電腦對手",
+        botCharacter
+      )
+    ],
+    sampleQuestions(),
+    Date.now()
+  );
+
+  render();
+
+}
+
+function scheduleBot(){
+
+  clearTimeout(botTimer);
+
+  if(
+    mode!=="solo"
+    || state.phase!=="question"
+    || state.answers?.p1
+  ){
+    return;
+  }
+
+  const levels={
+
+    easy:{
+      accuracy:0.45,
+      delay:7000
+    },
+
+    normal:{
+      accuracy:0.70,
+      delay:4600
+    },
+
+    hard:{
+      accuracy:0.90,
+      delay:2300
+    }
+
+  };
+
+  const settings=levels[
+    $("botLevel").value
+  ];
+
+  const round=state.round;
+
+  const delay=settings.delay
+    +Math.random()*2400;
+
+  botTimer=setTimeout(()=>{
+
+    if(
+      mode!=="solo"
+      || !state
+      || state.round!==round
+      || state.phase!=="question"
+    ){
+      return;
+    }
+
+    const q=state.questions[round];
+
+    const wrong=[0,1,2,3].filter(
+      n=>n!==q.answer
+    );
+
+    const choice=
+      Math.random()<settings.accuracy
+      ?q.answer
+      :wrong[
+        Math.floor(
+          Math.random()*wrong.length
+        )
+      ];
+
+    answer(
+      state,1,choice,now(),round
+    );
+
+    render();
+
+  },delay);
+
+}
+
+
+/* =====================================
+   13. 電腦技能策略
+===================================== */
+
+function scheduleBotSkill(){
+
+  if(
+    mode!=="solo"
+    || state.phase!=="skill"
+    || state.players[1].charge<CONFIG.skillCharge
+    || state.skills?.p1
+    || botSkillRound===state.round
+  ){
+    return;
+  }
+
+  botSkillRound=state.round;
+
+  const round=state.round;
+
+  botSkillTimer=setTimeout(()=>{
+
+    if(
+      mode!=="solo"
+      || state?.phase!=="skill"
+      || state.round!==round
+    ){
+      return;
+    }
+
+    const p=state.players[1];
+
+    const opponent=state.players[0];
+
+    let skill="critical";
+
+    // 對手有盾時優先爆擊破盾
+
+    if(opponent.shield>0){
+
+      skill="critical";
+
+    }else if(
+      p.shield===0
+      && (
+        p.hp<=35
+        || (
+          opponent.charge>=3
+          && Math.random()<0.4
+        )
+      )
+    ){
+
+      skill="shield";
+
+    }
+
+    chooseSkill(
+      state,1,skill,now(),round
+    );
+
+    render();
+
+  },900);
+
+}
+
+
+/* =====================================
+   14. 角色狀態與光暈
+===================================== */
+
+function fighterHTML(p,index){
+
+  const c=character(p.character);
+
+  const charge=p.charge||0;
+
+  const shield=p.shield||0;
+
+  // 光暈最高顯示至10級
+  // 蓄能數字可以繼續累積
+
+  const power=Math.min(charge,10);
+
+  const opacity=Math.min(
+    0.95,0.22+power*0.075
+  );
+
+  const glow=7+power*5;
+
+  const hpPercent=
+    p.hp/CONFIG.maxHP*100;
+
+  const visibleShield=
+    state.phase==="feedback"
+    ?state.history?.["r"+state.round]
+      ?.shieldBefore?.[index]||0
+    :shield;
+
+  return `
+
+    <div class="names">
+
+      <b>${esc(p.name)}</b>
+
+      <b>${p.hp} HP</b>
+
+    </div>
+
+    <div class="hp">
+
+      <i style="width:${hpPercent}%"></i>
+
+    </div>
+
+    <div class="combo">
+
+      🔥 ${p.combo} 連對
+
+      ⚡ ${charge} 蓄能
+
+    </div>
+
+    <div class="charge-dots">
+
+      ${[1,2,3].map(n=>`
+
+        <i class="${charge>=n?"lit":""}"></i>
+
+      `).join("")}
+
+      ${charge>3
+        ?`<span>+${charge-3}</span>`
+        :""
+      }
+
+    </div>
+
+    <div class="avatar"
+
+      style="
+        --aura:${c.color};
+        --opacity:${opacity};
+        --glow:${glow}px;
+      ">
+
+      <div class="aura
+        ${charge>0?"active":""}
+        ${charge>=3?"ready":""}">
+      </div>
+
+      ${svg(p.character)}
+
+      ${visibleShield>0
+        ?'<div class="shield-orb"></div>'
+        :""
+      }
+
+    </div>
+
+    <small>${c.name}</small>
+
+    <div class="shield-label">
+
+      ${visibleShield>0
+        ?`🛡️ 護盾剩餘 ${shield} 回合`
+        :charge>=CONFIG.skillCharge
+          ?"⚡ 技能就緒"
+          :"　"
+      }
+
+    </div>
+
+  `;
+
+}
+
+
+/* =====================================
+   15. 攻擊特效
+===================================== */
+
+function animateCombat(h){
+
+  for(let i=0;i<2;i++){
+
+    const index=i===0?me:1-me;
+
+    const f=$("fighter"+i);
+
+    const p=state.players[index];
+
+    const skill=h.skills?.[index];
+
+    if(h.correct[index]){
+
+      f.classList.add("strike");
+
+      const effect=document.createElement(
+        "span"
+      );
+
+      effect.className="effect"
+        +(skill==="critical"
+          ?" critical":"");
+
+      effect.textContent=
+        skill==="critical"
+          ?"💥"+character(p.character).symbol
+          :character(p.character).symbol;
+
+      f.append(effect);
+
+      setTimeout(
+        ()=>effect.remove(),1000
+      );
+
+    }
+
+    if(h.damage[index]>0){
+
+      f.classList.add("hurt");
+
+      const damage=document.createElement(
+        "span"
+      );
+
+      damage.className="damage";
+
+      damage.textContent=
+        "−"+h.damage[index];
+
+      f.append(damage);
+
+      setTimeout(
+        ()=>damage.remove(),1000
+      );
+
+    }
+
+    if(
+      h.broken?.[index]
+      || skill==="shield"
+      || h.blocked?.[index]
+      || skill==="critical"
+    ){
+
+      const fx=document.createElement(
+        "span"
+      );
+
+      fx.className="skill-fx";
+
+      if(h.broken?.[index]){
+
+        fx.textContent="💥 破盾！";
+
+      }else if(skill==="shield"){
+
+        fx.textContent="🛡️ 護盾啟動";
+
+      }else if(h.blocked?.[index]){
+
+        fx.textContent="🛡️ 傷害減半";
+
+      }else{
+
+        fx.textContent=
+          character(p.character).skill+"！";
+
+      }
+
+      f.append(fx);
+
+      setTimeout(
+        ()=>fx.remove(),1500
+      );
+
+    }
+
+    setTimeout(()=>{
+
+      f.classList.remove(
+        "strike","hurt"
+      );
+
+    },500);
+
+  }
+
+}
+
+
+/* =====================================
+   16. 技能選擇介面
+===================================== */
+
+function renderSkills(){
+
+  const s=state;
+
+  const eligible=
+    s.phase==="skill"
+    && s.players[me].charge>=CONFIG.skillCharge;
+
+  const selected=s.skills?.["p"+me];
+
+  $("skillPanel").classList.toggle(
+    "hidden",!eligible
+  );
+
+  $("skillHint").textContent=selected
+
+    ?"已選擇技能，等待結算……"
+
+    :`目前蓄能 ${s.players[me].charge} 點，請選擇技能。`;
+
+  [
+    "skillShield",
+    "skillCrit",
+    "skillHold"
+  ].forEach(id=>{
+
+    $(id).disabled=!!selected;
+
+  });
+
+}
+
+async function useSkill(skill){
+
+  if(
+    !state
+    || state.phase!=="skill"
+    || busy
+  ){
+    return;
+  }
+
+  const round=state.round;
+
+  if(mode==="solo"){
+
+    chooseSkill(
+      state,me,skill,now(),round
+    );
+
+    render();
+
+  }else{
+
+    try{
+
+      await transaction(s=>
+
+        chooseSkill(
+          s,me,skill,now(),round
+        )
+
+      );
+
+    }catch(e){
+
+      $("status").textContent=e.message;
+
+    }
+
+  }
+
+}
+
+
+/* =====================================
+   17. 更新戰鬥畫面
+===================================== */
+
+function render(){
+
+  const s=state;
+
+  if(!s)return;
+
+  if(s.phase==="waiting"){
+
+    show("waiting");
+
+    return;
+
+  }
+
+  if(s.phase==="end"){
+
+    renderEnd();
+
+    return;
+
+  }
+
+  show("battle");
+
+  const q=s.questions[s.round];
+
+  const h=s.history?.["r"+s.round];
+
+  const mine=s.answers?.["p"+me];
+
+  $("fighter0").innerHTML=
+    fighterHTML(s.players[me],me);
+
+  $("fighter1").innerHTML=
+    fighterHTML(s.players[1-me],1-me);
+
+  $("roundLabel").textContent=
+    `第 ${s.round+1}/${s.questions.length} 題｜${q.topic}｜${q.level}`;
+
+  $("question").textContent=
+    q.question;
+
+  $("options").innerHTML=
+    q.options.map((option,i)=>{
+
+      let css="";
+
+      if(s.phase==="feedback"){
+
+        if(i===q.answer){
+
+          css="correct";
+
+        }else if(mine?.choice===i){
+
+          css="wrong";
+
+        }
+
+      }else if(mine?.choice===i){
+
+        css="selected";
+
+      }
+
+      return `
+
+        <button
+
+          data-choice="${i}"
+
+          class="${css}"
+
+          ${s.phase!=="question"||mine
+            ?"disabled":""
+          }>
+
+          ${"ABCD"[i]}. ${esc(option)}
+
+        </button>
+
+      `;
+
+    }).join("");
+
+  $("options")
+    .querySelectorAll("button")
+    .forEach(b=>{
+
+      b.onclick=()=>submit(
+        Number(b.dataset.choice)
+      );
+
+    });
+
+  if(s.phase==="feedback"){
+
+    $("status").textContent=
+
+      (h.correct[me]
+        ?"答對！"
+        :"答錯或逾時。")
+
+      +" "+q.explanation;
+
+  }else if(s.phase==="skill"){
+
+    $("status").textContent=
+      "雙方作答完成，進入技能選擇階段。";
+
+  }else if(mine){
+
+    $("status").textContent=
+      "已作答，等待對手……";
+
+  }else{
+
+    $("status").textContent=
+      "選出正確答案！";
+
+  }
+
+  renderSkills();
+
+  scheduleBotSkill();
+
+  if(s.round!==lastRound){
+
+    lastRound=s.round;
+
+    scheduleBot();
+
+  }
+
+  if(h && lastResult!==s.round){
+
+    lastResult=s.round;
+
+    animateCombat(h);
+
+  }
+
+  updateClock();
+
+}
+
+
+/* =====================================
+   18. 倒數計時
+===================================== */
+
+function updateClock(){
+
+  if(!state)return;
+
+  const s=state;
+
+  if(
+    !["question","skill","feedback"]
+    .includes(s.phase)
+  ){
+    return;
+  }
+
+  const deadline=
+    s.phase==="question"
+      ?s.deadline
+      :s.phase==="skill"
+        ?s.skillDeadline
+        :s.next;
+
+  const total=
+    s.phase==="question"
+      ?CONFIG.questionTime
+      :s.phase==="skill"
+        ?CONFIG.skillTime
+        :CONFIG.feedbackTime;
+
+  const left=Math.max(
+    0,deadline-now()
+  );
+
+  $("clock").textContent=
+
+    s.phase==="question"
+
+      ?Math.ceil(left/1000)+" 秒"
+
+      :s.phase==="skill"
+
+        ?"技能 "+Math.ceil(left/1000)+" 秒"
+
+        :"下一題……";
+
+  $("timefill").style.width=
+
+    100*Math.min(1,left/total)+"%";
+
+  $("timefill").style.background=
+
+    left<3000?"#ff6b6b":"#ffd271";
+
+}
+
+async function submit(choice){
+
+  if(
+    !state
+    || busy
+    || state.phase!=="question"
+  ){
+    return;
+  }
+
+  const round=state.round;
+
+  if(mode==="solo"){
+
+    answer(
+      state,me,choice,now(),round
+    );
+
+    render();
+
+  }else{
+
+    try{
+
+      await transaction(s=>
+
+        answer(
+          s,me,choice,now(),round
+        )
+
+      );
+
+    }catch(e){
+
+      $("status").textContent=e.message;
+
+    }
+
+  }
+
+}
+
+
+/* =====================================
+   19. 賽後學習診斷
+===================================== */
+
+function renderEnd(){
+
+  show("end");
+
+  const s=state;
+
+  const p=s.players[me];
+
+  const opponent=s.players[1-me];
+
+  const history=Object.entries(
+    s.history||{}
+  );
+
+  const correct=history.filter(
+    ([,h])=>h.correct[me]
+  ).length;
+
+  const accuracy=history.length
+
+    ?Math.round(
+      100*correct/history.length
+    )
+
+    :0;
+
+  $("result").textContent=
+
+    p.hp>opponent.hp
+
+      ?"🏆 對戰勝利"
+
+      :p.hp===opponent.hp
+
+        ?"🤝 平手"
+
+        :"再接再厲！";
+
+  $("score").textContent=
+
+    `${p.name} ${p.hp} HP — ${opponent.hp} HP ${opponent.name}`;
+
+  $("stats").innerHTML=`
+
+    <div>
+      <small>正確率</small>
+      <b>${accuracy}%</b>
+    </div>
+
+    <div>
+      <small>最高連擊</small>
+      <b>${p.best}</b>
+    </div>
+
+    <div>
+      <small>作答題數</small>
+      <b>${history.length}</b>
+    </div>
+
+  `;
+
+  const topics={};
+
+  const missed=[];
+
+  for(const [key,h] of history){
+
+    const q=s.questions[
+      Number(key.slice(1))
+    ];
+
+    if(!topics[q.topic]){
+
+      topics[q.topic]={
+        correct:0,
+        total:0
+      };
+
+    }
+
+    topics[q.topic].total++;
+
+    if(h.correct[me]){
+
+      topics[q.topic].correct++;
+
+    }else{
+
+      const chosenAnswer=
+        q.options[h.answers[me].choice]
+        ||"未作答";
+
+      missed.push(`
+
+        <div class="review">
+
+          <b>${esc(q.question)}</b>
+
+          <p>
+            你的答案：
+            ${esc(chosenAnswer)}
+          </p>
+
+          <p>
+            正確答案：
+            ${esc(q.options[q.answer])}
+          </p>
+
+          <small>${esc(q.explanation)}</small>
+
+        </div>
+
+      `);
+
+    }
+
+  }
+
+  $("diagnosis").innerHTML=
+
+    Object.entries(topics).map(
+      ([topic,v])=>{
+
+        const percent=Math.round(
+          v.correct/v.total*100
+        );
+
+        const color=
+
+          percent>=80
+
+            ?"#48dba0"
+
+            :percent>=60
+
+              ?"#ffd271"
+
+              :"#ff7777";
+
+        return `
+
+          <div class="diagnostic">
+
+            <div class="row">
+
+              <strong>${esc(topic)}</strong>
+
+              <span style="text-align:right">
+                ${v.correct}/${v.total} 題
+                (${percent}%)
+              </span>
+
+            </div>
+
+            <div class="diagnostic-bar">
+
+              <i style="
+                width:${percent}%;
+                background:${color}
+              "></i>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }
+
+    ).join("")||"尚無紀錄";
+
+  $("reviews").innerHTML=
+
+    missed.join("")||"全部答對！";
+
+}
+
+
+/* =====================================
+   20. Firebase 好友對戰
+===================================== */
+
+function loadScript(url){
+
+  return new Promise((resolve,reject)=>{
+
+    const script=document.createElement(
+      "script"
+    );
+
+    script.src=url;
+
+    script.onload=resolve;
+
+    script.onerror=()=>reject(
+
+      Error("Firebase SDK 載入失敗")
+
+    );
+
+    document.head.append(script);
+
+  });
+
+}
+
+async function connectFirebase(){
+
+  if(db&&uid)return;
+
+  if(!FIREBASE_CONFIG){
+
+    throw Error(
+      "尚未設定 Firebase。目前可以使用電腦對戰。"
+    );
+
+  }
+
+  const base=
+    "https://www.gstatic.com/firebasejs/10.14.1/";
+
+  if(!window.firebase){
+
+    await loadScript(
+      base+"firebase-app-compat.js"
+    );
+
+    await loadScript(
+      base+"firebase-auth-compat.js"
+    );
+
+    await loadScript(
+      base+"firebase-database-compat.js"
+    );
+
+  }
+
+  if(!firebase.apps.length){
+
+    firebase.initializeApp(
+      FIREBASE_CONFIG
+    );
+
+  }
+
+  await firebase.auth().setPersistence(
+
+    firebase.auth.Auth.Persistence.NONE
+
+  );
+
+  const auth=await firebase.auth()
+    .signInAnonymously();
+
+  uid=auth.user.uid;
+
+  db=firebase.database();
+
+  db.ref(".info/serverTimeOffset")
+    .on("value",snapshot=>{
+
+      offset=snapshot.val()||0;
+
+    });
+
+}
+
+function attach(ref){
+
+  room=ref;
+
+  lastRound=-1;
+
+  lastResult=-1;
+
+  room.on("value",snapshot=>{
+
+    const s=snapshot.val();
+
+    if(!s){
+
+      detach();
+
+      show("home");
+
+      $("homeError").textContent=
+        "房間已關閉";
+
+      return;
+
+    }
+
+    state=s;
+
+    me=s.players.findIndex(
+      p=>p.id===uid
+    );
+
+    if(me<0){
+
+      detach();
+
+      show("home");
+
+      $("homeError").textContent=
+        "無法辨識玩家";
+
+      return;
+
+    }
+
+    render();
+
+  },error=>{
+
+    $("waitError").textContent=
+      error.message;
+
+    $("homeError").textContent=
+      error.message;
+
+  });
+
+}
+
+async function createRoom(){
+
+  await connectFirebase();
+
+  mode="friend";
+
+  const questions=sampleQuestions();
+
+  for(let i=0;i<8;i++){
+
+    roomCode=String(
+
+      Math.floor(
+        100000+Math.random()*900000
+      )
+
+    );
+
+    const ref=db.ref(
+      "rooms_v2/"+roomCode
+    );
+
+    const result=await ref.transaction(
+
+      s=>s?undefined:{
+
+        phase:"waiting",
+
+        players:[profile(uid)],
+
+        questions,
+
+        created:now()
+
+      },
+
+      undefined,
+
+      false
+
+    );
+
+    if(result.committed){
+
+      $("roomCode").textContent=
+        roomCode;
+
+      attach(ref);
+
+      return;
+
+    }
+
+  }
+
+  throw Error("無法建立房間，請再試一次");
+
+}
+
+async function joinRoom(){
+
+  roomCode=$("roomInput").value.trim();
+
+  if(!/^\d{6}$/.test(roomCode)){
+
+    throw Error("請輸入六位數房號");
+
+  }
+
+  await connectFirebase();
+
+  mode="friend";
+
+  const ref=db.ref(
+    "rooms_v2/"+roomCode
+  );
+
+  await ref.once("value");
+
+  const result=await ref.transaction(s=>{
+
+    if(
+      !s
+      || s.phase!=="waiting"
+      || s.players.length!==1
+      || s.players[0].id===uid
+      || now()-s.created>3600000
+    ){
+      return;
+    }
+
+    return {
+
+      ...createGame(
+
+        [
+          s.players[0],
+          profile(uid)
+        ],
+
+        s.questions,
+
+        now()
+
+      ),
+
+      created:s.created
+
+    };
+
+  },undefined,false);
+
+  if(!result.committed){
+
+    throw Error(
+      "房間不存在、已滿或逾時"
+    );
+
+  }
+
+  attach(ref);
+
+}
+
+async function transaction(fn){
+
+  if(!room||busy)return;
+
+  busy=true;
+
+  try{
+
+    await room.transaction(
+
+      s=>s?fn(s):undefined,
+
+      undefined,
+
+      false
+
+    );
+
+  }finally{
+
+    busy=false;
+
+  }
+
+}
+
+
+/* =====================================
+   21. 離開、重置及錯誤處理
+===================================== */
+
+function detach(){
+
+  if(room)room.off();
+
+  room=null;
+
+  clearTimeout(botTimer);
+
+  clearTimeout(botSkillTimer);
+
+  botSkillRound=-1;
+
+  state=null;
+
+  mode="";
+
+  busy=false;
+
+  lastRound=-1;
+
+  lastResult=-1;
+
+}
+
+function leave(){
+
+  detach();
+
+  show("home");
+
+}
+
+async function cancelRoom(){
+
+  if(
+    mode==="friend"
+    && room
+    && state?.phase==="waiting"
+  ){
+
+    try{
+
+      await room.remove();
+
+    }catch(e){
+
+      $("waitError").textContent=
+        e.message;
+
+      return;
+
+    }
+
+  }
+
+  leave();
+
+}
+
+async function start(fn){
+
+  if(starting)return;
+
+  starting=true;
+
+  $("homeError").textContent="";
+
+  try{
+
+    await fn();
+
+  }catch(e){
+
+    detach();
+
+    show("home");
+
+    $("homeError").textContent=
+      e.message;
+
+  }finally{
+
+    starting=false;
+
+  }
+
+}
+
+
+/* =====================================
+   22. 按鈕事件
+===================================== */
+
+$("solo").onclick=()=>
+
+  start(startSolo);
+
+$("create").onclick=()=>
+
+  start(createRoom);
+
+$("join").onclick=()=>
+
+  start(joinRoom);
+
+$("skillShield").onclick=()=>
+
+  useSkill("shield");
+
+$("skillCrit").onclick=()=>
+
+  useSkill("critical");
+
+$("skillHold").onclick=()=>
+
+  useSkill("hold");
+
+$("quit").onclick=leave;
+
+$("again").onclick=leave;
+
+$("cancel").onclick=cancelRoom;
+
+$("copyRoom").onclick=async()=>{
+
+  try{
+
+    await navigator.clipboard.writeText(
+      roomCode
+    );
+
+    $("waitError").textContent=
+      "已複製房號";
+
+  }catch{
+
+    $("waitError").textContent=
+      "請手動複製上方房號";
+
+  }
+
+};
+
+
+/* =====================================
+   23. 遊戲計時循環
+===================================== */
+
+setInterval(()=>{
+
+  if(!state)return;
+
+  updateClock();
+
+  const s=state;
+
+  const t=now();
+
+  const due=
+
+    (
+      s.phase==="question"
+      && t>=s.deadline
+    )
+
+    ||
+
+    (
+      s.phase==="skill"
+      && t>=s.skillDeadline
+    )
+
+    ||
+
+    (
+      s.phase==="feedback"
+      && t>=s.next
+    );
+
+  if(!due)return;
+
+  if(mode==="solo"){
+
+    if(s.phase==="question"){
+
+      settleAnswers(s,t);
+
+    }else if(s.phase==="skill"){
+
+      finishSkills(s,t);
+
+    }else{
+
+      nextRound(s,t);
+
+    }
+
+    render();
+
+  }else if(mode==="friend"){
+
+    transaction(x=>{
+
+      const time=now();
+
+      if(
+        x.phase==="question"
+        && time>=x.deadline
+      ){
+
+        return settleAnswers(x,time);
+
+      }
+
+      if(
+        x.phase==="skill"
+        && time>=x.skillDeadline
+      ){
+
+        return finishSkills(x,time);
+
+      }
+
+      if(
+        x.phase==="feedback"
+        && time>=x.next
+      ){
+
+        return nextRound(x,time);
+
+      }
+
+    }).catch(e=>{
+
+      $("status").textContent=
+        e.message;
+
+    });
+
+  }
+
+},200);
+
+
+/* =====================================
+   24. 初始化
+===================================== */
+
+renderCharacters();
+
+$("bankStatus").textContent=
+
+  `內建題庫：${QUESTION_BANK.length} 題｜六種角色`;
+
+show("home");
+
+</script>
+
 </body>
 </html>
