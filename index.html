@@ -415,15 +415,37 @@ body.in-raid{overflow:hidden;overscroll-behavior:none}body.in-raid header,body.i
 @media(prefers-reduced-motion:reduce){#raidArena .raid-unit>svg,#raidArena .raid-aura,#raidArena .raid-aura:after,#raidArena .raid-charge i,#raidArena .raid-boss-art>svg,#raidArena .boss-arm,#raidArena .boss-flames,#raidArena .boss-core,#raidArena .raid-boss-speech{animation:none!important}}
 
  
-/* V35.1 · offline team composition */
+/* V35.2 · offline team composition */
 .raid-member .raid-charge .support-mark{outline:1px solid #65e7df}.raid-member .raid-charge.support-ready:not(.is-ready) .lit{background:linear-gradient(180deg,#d0fff7,#48ded2);box-shadow:0 0 6px #5df6e2;animation:raid-meter-ready .85s ease-in-out infinite alternate}
 
 #raidSoloSetup{max-width:680px;margin:0 auto;padding:14px;display:grid;gap:12px}#raidSoloSetup.hidden{display:none!important}
 .solo-setup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.solo-setup-head h2{margin:0 0 5px}.solo-setup-head p{margin:0;font-size:12px}.solo-setup-head button{flex-shrink:0;padding:8px 12px}
 .solo-captain,.solo-ai-slot{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;align-items:center;padding:8px 11px;border:1px solid var(--slot-color,#6a829e);border-radius:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--slot-color,#5c759e) 19%,#111a2a),#121c2c);box-shadow:inset 0 0 15px color-mix(in srgb,var(--slot-color,#6a829e) 15%,transparent)}.solo-captain svg,.solo-ai-slot svg{width:68px;height:68px;filter:drop-shadow(0 0 4px var(--slot-color))}.solo-captain strong,.solo-ai-slot strong{font-size:14px;display:block}.solo-captain small,.solo-ai-slot small{display:block;font-size:11px;color:#c5daeb;line-height:1.35;margin-top:3px}.solo-count-label{font-size:13px;font-weight:800;color:#a9bed1}.solo-count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.solo-count button{padding:10px 4px;font-size:14px;border:1px solid #526577;border-radius:9px}.solo-count button[aria-pressed=true]{color:#ffedbc;border-color:#ffd36a;background:#5b3d35;box-shadow:0 0 10px #ffd36a66}
 #raidSoloSlots{display:grid;gap:7px}.solo-ai-slot label{color:#f5f7fb;font-size:11px;font-weight:800}.solo-ai-slot select{width:100%;margin:2px 0;padding:5px 6px;font-weight:800;font-size:14px}.solo-summary{font-size:14px;font-weight:800;text-align:center;padding:11px 6px;border:1px solid #eaab50;border-radius:10px;background:#392c31;color:#ffeabc}.solo-support-note{font-size:12px;line-height:1.5;margin:0;color:#c9edda}.solo-support-note b{color:#a8fed2}#raidSoloStart{width:100%;min-height:48px;font-size:16px}
+
+/* V35.3 · compact, round-scoped raid buff indicators */
+#raidTeam.raid-buffs-active{padding-top:16px;box-sizing:border-box}
+.raid-buff-strip{position:absolute;left:50%;bottom:calc(100% - 6px);width:max-content;max-width:100%;transform:translateX(-50%);display:grid;justify-items:center;gap:1px;z-index:8;pointer-events:auto;line-height:1;filter:drop-shadow(0 2px 2px #000b)}
+.raid-buff-strip.hidden,.raid-member.dead .raid-buff-strip{display:none!important}
+.raid-buff-total{display:block;padding:1px 4px;border:1px solid #81e8c6a6;border-radius:5px;background:#0b202bf2;color:#c4ffdf;font-size:clamp(7px,2.15vw,10px);white-space:nowrap;font-weight:850;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.raid-buff-list{display:flex;align-items:center;justify-content:center;gap:2px;max-width:100%;flex-wrap:nowrap}
+.raid-buff-badge{display:inline-grid;position:relative;place-items:center;width:clamp(18px,5.55vw,26px);height:clamp(18px,5.55vw,26px);flex-shrink:0;border:1px solid var(--buff);border-radius:5px;background:radial-gradient(circle at 50% 20%,color-mix(in srgb,var(--buff) 42%,#172334),#0c1729 82%);box-shadow:0 0 5px var(--buff);animation:raid-buff-arrive .32s cubic-bezier(.2,.8,.2,1.18) both,raid-buff-float 1.35s .32s ease-in-out infinite}
+.raid-buff-badge.legend-buff{border:1px solid #ffe7a4;box-shadow:0 0 5px var(--buff),inset 0 0 4px #ffdf9caa}
+.raid-buff-badge[data-layers="2"]{border-width:2px;box-shadow:0 0 9px var(--buff),inset 0 0 7px var(--buff)}
+.raid-buff-symbol{font-size:clamp(11px,3.7vw,17px);line-height:1;display:block;margin-right:2px;margin-top:-2px;text-shadow:0 0 4px var(--buff)}
+.raid-buff-layer{position:absolute;right:-2px;bottom:-2px;border:1px solid var(--buff);background:#0c1426;border-radius:4px;color:#fff;min-width:12px;line-height:1;padding:1px 2px;font-size:clamp(7px,2.2vw,10px);font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 1px 1px #000}
+.raid-buff-badge[data-layers="2"] .raid-buff-layer{color:#17121f;background:#fff1ad}
+.raid-buff-badge:after{content:"";position:absolute;inset:-3px;border:1px solid var(--buff);border-radius:7px;opacity:0;animation:raid-buff-halo 1.5s ease-out infinite}
+@keyframes raid-buff-arrive{0%{opacity:0;transform:translateY(11px) scale(.45)}60%{opacity:1;transform:translateY(-3px) scale(1.17)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes raid-buff-float{0%,100%{transform:translateY(0);filter:brightness(1)}50%{transform:translateY(-2px);filter:brightness(1.2)}}
+@keyframes raid-buff-halo{0%{opacity:.6;transform:scale(.9)}70%,100%{opacity:0;transform:scale(1.3)}}
+@media(max-width:350px),(max-height:550px){#raidTeam.raid-buffs-active{padding-top:12px}.raid-buff-strip{bottom:calc(100% - 8px)}.raid-buff-badge{width:16px;height:16px}.raid-buff-list{gap:1px}.raid-buff-symbol{font-size:10px}.raid-buff-layer{font-size:7px;min-width:10px;padding:1px}.raid-buff-total{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.raid-buff-badge,.raid-buff-badge:after{animation:none!important}.raid-buff-badge:after{display:none}}
+
+/* V35.3 · persistent custom player nickname */
+.nickname-hint{margin:3px 0 9px;padding:0 3px;font-size:12px;line-height:1.35;color:#a9bdcf;min-height:16px}.nickname-hint.saved{color:#9df3cc}.nickname-hint.pending{color:#ffdb8b}.nickname-hint.invalid{color:#ff9b9b;font-weight:750}#nickname[aria-invalid="true"]{border-color:#ff686e;box-shadow:0 0 0 2px #ff686e30}#nickname:focus{outline:2px solid #73dcc7;outline-offset:1px}
 </style></head><body><main><header><div class="tag">SCIENCE ARENA · 展氏競技場</div><h1>氧化還原大亂鬥</h1><small>知識就是你的攻擊力 · 氧化還原 · v35</small></header>
-<section id="home" class="panel"><h2>01　選擇你的戰鬥夥伴</h2><div id="winProgress" class="win-progress" aria-live="polite">角色及勝場載入中… 若此訊息持續顯示，請確認 index.html 已完整上傳，包含最後的 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;。</div><div id="characters" class="grid"></div><p id="characterInfo" class="hidden" aria-hidden="true"></p><div id="passiveInfo" class="hidden" aria-hidden="true"></div><details class="achievement-box"><summary id="achievementSummary">成就與稱號</summary><label>戰鬥稱號<select id="titleSelect"></select></label><div id="achievementList"></div></details><details class="achievement-box"><summary>英雄熟練度</summary><div class="mastery-card" id="masteryInfo"></div></details><details class="achievement-box"><summary>宿敵對決</summary><div id="rivalList"></div></details><details class="achievement-box"><summary>近期戰鬥回顧</summary><div id="replayList"></div></details><h2 style="margin-top:20px">02　設定對戰</h2><label>玩家暱稱<input id="nickname" maxlength="16" value="氧化還原勇者"></label><div class="row"><label>題目難度<select id="level"><option value="學測範圍" selected>學測範圍題（40題型／120題）</option><option value="國中基礎">國中基礎（20題型／60題）</option><option value="高一必修">高一必修題（20題型／60題）</option><option value="選修分科">選修分科（20題）</option><option value="all">混合（60題型／140題）</option></select></label><label>電腦難度<select id="botLevel"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option></select></label></div><div class="stack"><button id="solo" class="primary">⚔ 電腦對戰</button><button id="create">建立好友房間</button><div class="row"><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="六位數房號" aria-label="房號"><button id="join">加入房間</button></div></div><div class="extra-actions"><button class="rev-primary" id="revenge">⚔ 錯題復仇<small id="revengeCount"></small></button><button class="raid-primary" id="raidCreate">🔥 化學魔王戰<small>2～4 人合作討伐</small></button><button class="raid-primary raid-solo-primary hidden" id="raidSoloCreate" type="button">⚔ 單挑魔王<small>隱藏挑戰 · 可單挑或自選 1～3 位 AI 隊友</small></button></div><small class="muted" id="raidWins"></small><button id="soundToggle" type="button" class="audio-toggle" aria-pressed="true">🔊 戰鬥音效：開啟</button><button id="musicToggle" type="button" class="audio-toggle" aria-pressed="true">♫ 背景音樂：開啟</button><p id="bankStatus" class="muted"></p><p id="homeNotice" class="home-notice" role="status"></p><p id="homeError" class="error" role="alert"></p><p class="warn">先作答者準備攻擊；後作答者答對可防禦反擊。雙方皆答對時，先手基礎攻擊 12 HP、後手 10 HP。連對 3／5／7 題分別增加 1／2／3 HP。蓄能最多 5 格，發動技能消耗 3 格；1 HP 瀕死覺醒時只需 2 格。答錯蓄能歸零。技能選擇限時 3 秒。護盾啟動當回合完全停止攻擊（含反擊），最多維持本回合及接下來兩回合，不可提前刷新。連續兩次開盾皆成功吸收，額外獲得 1 格蓄能。新盾吸收傷害技能並回血 11 HP；存量盾遭技能擊破僅受 10 HP（寒冰狐首次破盾 7 HP）。史萊姆的毒液命中無盾對手會造成接下來兩回合各 2 HP 的毒傷；開盾會立即解毒且擋住新毒。毒液與新盾同回合：至多 10 HP、無吸收回血且破盾；已有護盾：毒液減半（至多 10 HP）後破盾。破盾當次仍擋住中毒；寒冰狐首次破盾至多 7 HP。毒傷最低只能扣到 1 HP。血量低於 20% 出現專屬覺醒氣場。每第 5、6、10、11…回合觸發雙方共同的戰場事件。神話英雄集滿 5 格可使用專屬貼身大招（3 倍傷害，仍受護盾相剋）。普通攻擊及答錯扣血最低只到 1 HP，必須以爆擊或神話貼身技能擊倒對手！好友對戰已設定 Firebase，建立房間後分享六位數房號；電腦對戰不需連線。</p></section>
+<section id="home" class="panel"><h2>01　選擇你的戰鬥夥伴</h2><div id="winProgress" class="win-progress" aria-live="polite">角色及勝場載入中… 若此訊息持續顯示，請確認 index.html 已完整上傳，包含最後的 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;。</div><div id="characters" class="grid"></div><p id="characterInfo" class="hidden" aria-hidden="true"></p><div id="passiveInfo" class="hidden" aria-hidden="true"></div><details class="achievement-box"><summary id="achievementSummary">成就與稱號</summary><label>戰鬥稱號<select id="titleSelect"></select></label><div id="achievementList"></div></details><details class="achievement-box"><summary>英雄熟練度</summary><div class="mastery-card" id="masteryInfo"></div></details><details class="achievement-box"><summary>宿敵對決</summary><div id="rivalList"></div></details><details class="achievement-box"><summary>近期戰鬥回顧</summary><div id="replayList"></div></details><h2 style="margin-top:20px">02　設定對戰</h2><label>玩家暱稱<input id="nickname" maxlength="16" placeholder="輸入你的專屬暱稱" autocomplete="nickname" aria-describedby="nicknameHint" enterkeyhint="done"></label><p id="nicknameHint" class="nickname-hint" role="status" aria-live="polite">第一次建立或加入房間前，請先設定暱稱。</p><div class="row"><label>題目難度<select id="level"><option value="學測範圍" selected>學測範圍題（40題型／120題）</option><option value="國中基礎">國中基礎（20題型／60題）</option><option value="高一必修">高一必修題（20題型／60題）</option><option value="選修分科">選修分科（20題）</option><option value="all">混合（60題型／140題）</option></select></label><label>電腦難度<select id="botLevel"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option></select></label></div><div class="stack"><button id="solo" class="primary">⚔ 電腦對戰</button><button id="create">建立好友房間</button><div class="row"><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="六位數房號" aria-label="房號"><button id="join">加入房間</button></div></div><div class="extra-actions"><button class="rev-primary" id="revenge">⚔ 錯題復仇<small id="revengeCount"></small></button><button class="raid-primary" id="raidCreate">🔥 化學魔王戰<small>2～4 人合作討伐</small></button><button class="raid-primary raid-solo-primary hidden" id="raidSoloCreate" type="button">⚔ 單挑魔王<small>隱藏挑戰 · 可單挑或自選 1～3 位 AI 隊友</small></button></div><small class="muted" id="raidWins"></small><button id="soundToggle" type="button" class="audio-toggle" aria-pressed="true">🔊 戰鬥音效：開啟</button><button id="musicToggle" type="button" class="audio-toggle" aria-pressed="true">♫ 背景音樂：開啟</button><p id="bankStatus" class="muted"></p><p id="homeNotice" class="home-notice" role="status"></p><p id="homeError" class="error" role="alert"></p><p class="warn">先作答者準備攻擊；後作答者答對可防禦反擊。雙方皆答對時，先手基礎攻擊 12 HP、後手 10 HP。連對 3／5／7 題分別增加 1／2／3 HP。蓄能最多 5 格，發動技能消耗 3 格；1 HP 瀕死覺醒時只需 2 格。答錯蓄能歸零。技能選擇限時 3 秒。護盾啟動當回合完全停止攻擊（含反擊），最多維持本回合及接下來兩回合，不可提前刷新。連續兩次開盾皆成功吸收，額外獲得 1 格蓄能。新盾吸收傷害技能並回血 11 HP；存量盾遭技能擊破僅受 10 HP（寒冰狐首次破盾 7 HP）。史萊姆的毒液命中無盾對手會造成接下來兩回合各 2 HP 的毒傷；開盾會立即解毒且擋住新毒。毒液與新盾同回合：至多 10 HP、無吸收回血且破盾；已有護盾：毒液減半（至多 10 HP）後破盾。破盾當次仍擋住中毒；寒冰狐首次破盾至多 7 HP。毒傷最低只能扣到 1 HP。血量低於 20% 出現專屬覺醒氣場。每第 5、6、10、11…回合觸發雙方共同的戰場事件。神話英雄集滿 5 格可使用專屬貼身大招（3 倍傷害，仍受護盾相剋）。普通攻擊及答錯扣血最低只到 1 HP，必須以爆擊或神話貼身技能擊倒對手！好友對戰已設定 Firebase，建立房間後分享六位數房號；電腦對戰不需連線。</p></section>
 <section id="waiting" class="panel hidden"><h2>等待好友加入</h2><div id="roomCode" class="roomcode"></div><p class="muted">請對方輸入相同房號。</p><div class="row"><button id="copyRoom">複製房號</button><button id="cancel">離開房間</button></div><p id="waitError" class="error"></p></section>
 <section id="battle" class="hidden"><div class="panel arena" id="arena"><div class="fighters"><div class="fighter" id="fighter0"></div><div class="fighter" id="fighter1"></div></div><span class="versus">VS</span><div id="battleEventFlash" class="battle-event-flash" aria-hidden="true"><div class="event-banner"><span class="event-kicker">戰場事件</span><strong id="eventFlashName"></strong><span id="eventFlashDesc" class="event-description"></span></div></div></div><div class="panel qa"><div class="meta"><span id="roundLabel"></span><span class="battle-meta-right"><span id="clock" class="clock"></span><button id="battleMusicToggle" type="button" aria-pressed="true" aria-label="關閉背景音樂" title="背景音樂">♫</button></span></div><div class="timebar"><i id="timefill"></i></div><div id="question" class="question"></div><div id="options" class="options"></div><div id="status" class="status" aria-live="polite"></div><button id="quit">離開對戰</button></div></section>
 <section id="end" class="panel hidden"><div id="result" class="result"></div><p id="score" style="text-align:center"></p><div id="resultStage" class="result-stage"></div><button id="resultMusicToggle" type="button" class="result-music-toggle">♫ 播放結算音樂</button><div id="winReward" class="win-progress" aria-live="polite"></div><div id="battleGrade" class="battle-grade"></div><div id="stats" class="stat"></div><div id="achievementReward" class="achievement-box"></div><h2>學習診斷</h2><div id="diagnosis"></div><h2 style="margin-top:16px">錯題回顧</h2><div id="reviews"></div><details class="achievement-box"><summary>完整戰鬥回顧</summary><div id="battleReplay"></div></details><button id="again" class="primary" style="width:100%;margin-top:12px">返回角色選擇</button></section><section id="raidSoloSetup" class="panel hidden">
@@ -721,9 +743,47 @@ function spreadQuestions(pool,previous=[],lastForms=formLast){const remaining=po
 function sample(scope=$('level').value){const pool=scopedBank(scope),p=progress(scope);if(!pool.length)throw Error('此難度沒有題目');const unseen=pool.filter(q=>!p.seen.includes(q.id));return spreadQuestions(unseen.length?unseen:pool,p.recent)}
 function recordShown(s){recordVariantShown(s);if(!s||s.phase==='waiting'||introPhase(s)||(mode==='friend'&&me!==0)||!scopes.includes(s.scope))return;const total=scopedBank(s.scope).length,p=progress(s.scope);let changed=false;for(let r=progressRound+1;r<=s.round;r++){const q=s.questions[r];if(!q)break;if(p.seen.length>=total)p.seen=[];if(!p.seen.includes(q.id))p.seen.push(q.id);p.recent.push(q.id);p.recent=p.recent.slice(-6);progressRound=r;changed=true}if(changed)saveProgress(s.scope,p)}
 function refreshBankStatus(){const scope=$('level').value,total=scopedBank(scope).length,p=progress(scope),done=p.seen.length;$('bankStatus').textContent=`本輪出題進度 ${done}/${total} 題${done===total?'｜下次開啟新一輪':'｜尚有 '+(total-done)+' 題未出'}｜題型輪替・選項隨機`+(['學測範圍','國中基礎','高一必修'].includes(scope)?'・每題型 3 種問法':scope==='all'?'・國中／高一有 3 種問法':'')+(storageAvailable?'':'｜瀏覽器儲存不可用，僅本次開啟期間記憶')}
-function load(){$('heroDetailOverlay').onclick=()=>closeHeroDetail();document.addEventListener('keydown',e=>{if(!heroDetailId)return;if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();closeHeroDetail()}else if(e.key==='Tab'){e.preventDefault();$('heroDetailOverlay').focus()}});$('titleSelect').onchange=()=>{try{localStorage.setItem(TITLE_KEY,$('titleSelect').value)}catch{}};renderChars();window.addEventListener('storage',e=>{if((e.key===WIN_KEY||e.key===SECRET_HERO_KEY||e.key===ACH_KEY||e.key===TITLE_KEY)&&!state)renderChars()});$('level').addEventListener('change',()=>{refreshBankStatus();renderExtras()});refreshBankStatus()}
+const NICKNAME_KEY='redox-battle.nickname.v1',DEFAULT_NICKNAME='氧化還原勇者';
+let nicknameMemory='',nicknamePersistent=true;
+function validNickname(value){
+ const name=String(value??'').trim();
+ if(!name||name===DEFAULT_NICKNAME||name.length>16||/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(name)||!name.replace(/[\s\u200b-\u200d\u2060\ufeff]/gu,''))return '';
+ return name;
+}
+function nicknameHint(message,kind=''){
+ const field=$('nickname'),hint=$('nicknameHint');
+ hint.textContent=message;hint.classList.toggle('saved',kind==='saved');hint.classList.toggle('pending',kind==='pending');hint.classList.toggle('invalid',kind==='invalid');
+ field.setAttribute('aria-invalid',String(kind==='invalid'));
+}
+function saveNickname(name){
+ nicknameMemory=name;nicknamePersistent=true;
+ try{localStorage.setItem(NICKNAME_KEY,name)}catch{nicknamePersistent=false}
+ $('nickname').value=name;
+ nicknameHint(nicknamePersistent?'✓ 暱稱已記住，下次可直接使用。':'✓ 暱稱已設定；瀏覽器無法保留儲存，僅本次有效。','saved');
+ return name;
+}
+function nicknameChanged(){
+ const name=validNickname($('nickname').value);
+ if(name){saveNickname(name);return true}
+ nicknameHint('請輸入 1～16 字的專屬暱稱，不能使用預設名稱。','invalid');return false;
+}
+function setupNickname(){
+ try{nicknameMemory=validNickname(localStorage.getItem(NICKNAME_KEY))}catch{nicknamePersistent=false}
+ $('nickname').value=nicknameMemory;
+ nicknameHint(nicknameMemory?'✓ 暱稱已記住，下次可直接使用。':'第一次建立或加入房間前，請先設定暱稱。',nicknameMemory?'saved':'');
+ $('nickname').addEventListener('input',()=>{const name=validNickname($('nickname').value);if(name&&name===nicknameMemory){nicknameHint(nicknamePersistent?'✓ 暱稱已記住，下次可直接使用。':'✓ 暱稱已設定（僅本次有效）。','saved')}else if(name)nicknameHint('變更名稱後會自動記住。','pending');else nicknameHint('請輸入 1～16 字的專屬暱稱，不能使用預設名稱。','pending')});
+ $('nickname').addEventListener('change',nicknameChanged);
+ $('nickname').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(nicknameChanged())$('nickname').blur()}});
+}
+function ensureRoomNickname(){
+ if(nicknameChanged())return true;
+ $('homeError').textContent='請先設定你的玩家暱稱，再建立或加入房間。';
+ $('nickname').focus();$('nickname').scrollIntoView?.({block:'center',behavior:'smooth'});
+ return false;
+}
+function load(){setupNickname();$('heroDetailOverlay').onclick=()=>closeHeroDetail();document.addEventListener('keydown',e=>{if(!heroDetailId)return;if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();closeHeroDetail()}else if(e.key==='Tab'){e.preventDefault();$('heroDetailOverlay').focus()}});$('titleSelect').onchange=()=>{try{localStorage.setItem(TITLE_KEY,$('titleSelect').value)}catch{}};renderChars();window.addEventListener('storage',e=>{if((e.key===WIN_KEY||e.key===SECRET_HERO_KEY||e.key===ACH_KEY||e.key===TITLE_KEY)&&!state)renderChars()});$('level').addEventListener('change',()=>{refreshBankStatus();renderExtras()});refreshBankStatus()}
 function player(id,name,c){return {id,name,character:c,hp:character(c).maxHp||100,combo:0,charge:0,shield:0,best:0,fastCount:0,robotUsed:false,foxUsed:false,phoenixUsed:false,poison:0,absorbStreak:0}}
-function profile(id){return {...player(id,$('nickname').value.trim()||'氧化還原勇者',unlocked(character(chosen))?chosen:'dragon'),title:selectedTitle(),rivalId:rivalIdentity}}
+function profile(id){return {...player(id,validNickname($('nickname').value)||nicknameMemory||DEFAULT_NICKNAME,unlocked(character(chosen))?chosen:'dragon'),title:selectedTitle(),rivalId:rivalIdentity}}
 function game(p,questions,t,scope,matchId){return {matchId,...(scope?{scope}:{}),phase:'question',players:p,questions,poolSize:questions.length,round:0,start:t,deadline:t+duration,answers:{},history:{}}}
 const COUNTDOWN_MS=3000,COUNTDOWN_SYNC_LEAD=1000;
 function prepareGame(s,t,solo=false){s.phase='preparing';s.prepareAt=t;s.ready={};delete s.start;delete s.deadline;if(solo){s.ready={p0:true,p1:true};beginCountdown(s,t,0)}return s}
@@ -1616,7 +1676,17 @@ async function tx(fn){if(!room||busy)return;busy=true;try{await room.transaction
 function detach(){resetBattleEventUI();newReward=[];newAchievements=[];progressRound=-1;variantRound=-1;stopMusic();stopResultMusic();clearCinema();if(room)room.off();room=null;clearTimeout(botTimer);clearTimeout(botSkillTimer);botSkillRound=-1;state=null;mode='';busy=false;lastRound=-1;lastResult=''}
 function leave(){detach();show('home');renderChars();refreshBankStatus()}
 async function cancel(){if(mode==='friend'&&room&&state?.phase==='waiting'){try{await room.remove()}catch(e){$('waitError').textContent=e.message;return}}leave()}
-let starting=false;async function start(fn){if(starting)return;starting=true;$('homeError').textContent='';try{if(fn!==newSolo&&fn!==newSoloRaid)primeBattleMusic();await fn()}catch(e){detach();show('home');$('homeError').textContent=e.message}finally{starting=false}}
+let starting=false;async function start(fn){
+ if(starting)return;
+ const online=fn===joinRoom||fn===createRoom||fn===createRaid;
+ $('homeError').textContent='';
+ if(online&&!ensureRoomNickname())return;
+ if(!online){const name=validNickname($('nickname').value);if(name&&name!==nicknameMemory)saveNickname(name)}
+ starting=true;if(online)$('nickname').disabled=true;
+ try{if(fn!==newSolo&&fn!==newSoloRaid)primeBattleMusic();await fn()}
+ catch(e){detach();show('home');$('homeError').textContent=e.message}
+ finally{starting=false;if(online)$('nickname').disabled=false}
+}
 $('countdownCancel').onclick=cancelIntro;$('skillUltimate').onclick=()=>useSkill('ultimate');$('skillShield').onclick=()=>useSkill('shield');$('skillCrit').onclick=()=>useSkill('crit');$('skillHold').onclick=()=>useSkill('hold');$('solo').onclick=()=>start(newSolo);$('create').onclick=()=>start(createRoom);const handleRoomEntry=()=>{if(!starting&&!unlockSecretHeroes())start(joinRoom)};$('join').onclick=handleRoomEntry;$('roomInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();handleRoomEntry()}});$('cancel').onclick=cancel;$('quit').onclick=leave;$('again').onclick=leave;$('copyRoom').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('waitError').textContent='已複製房號'}catch{$('waitError').textContent='請手動複製上方房號'}};
 // v30 - personal learning progress and cooperative raid. No teacher backend.
 const PRACTICE_KEY='redox-battle.practice.v30', MASTERY_KEY='redox-battle.mastery.v30', RIVAL_KEY='redox-battle.rivals.v30', REPLAY_KEY='redox-battle.replays.v30', RAID_KEY='redox-battle.raids.v30', PLAYER_KEY='redox-battle.player.v30';
@@ -1688,6 +1758,33 @@ function raidSupportCost(p,k){return k==='support'?raidSupportEnergy(p):costOfSk
 function raidBuffLayers(buffs,k){return Math.min(2,(buffs||[]).filter(x=>x===k).length)}
 function raidVenomTimers(boss){const v=boss?.venom||[];return [Number(v[0])||0,Number(v[1])||0].map(x=>Math.min(2,Math.max(0,x)))}
 function raidVenomCount(boss){return raidVenomTimers(boss).filter(x=>x>0).length}
+const RAID_BUFF_VIEW={
+ dragon:{icon:'🔥',color:'#ff8154'},
+ fox:{icon:'❄️',color:'#72d7ff'},
+ cat:{icon:'⚡',color:'#fff071'},
+ slime:{icon:'☣',color:'#aaf758'},
+ rock:{icon:'🪨',color:'#e8bb8c'},
+ robot:{icon:'⚛',color:'#69ffe1'},
+ phoenix:{icon:'☀',color:'#ffcf69'},
+ serpent:{icon:'🌊',color:'#51b7ff'},
+ celestial:{icon:'✦',color:'#a7a1ff'}
+};
+function raidBuffEntries(buffs){
+ const counts=new Map();for(const kind of Array.isArray(buffs)?buffs:[]){if(typeof kind!=='string'||!Object.prototype.hasOwnProperty.call(RAID_BUFF_VIEW,kind))continue;counts.set(kind,Math.min(2,(counts.get(kind)||0)+1))}
+ return [...counts].map(([kind,layers])=>({kind,layers,...RAID_BUFF_VIEW[kind]}));
+}
+function raidBuffHtml(buffs){
+ const entries=raidBuffEntries(buffs);if(!entries.length)return '';
+ const total=entries.reduce((sum,b)=>sum+b.layers,0),desc=entries.map(b=>RAID_SUPPORT[b.kind].name+' ×'+b.layers).join('、');
+ return '<span class="raid-buff-total" aria-label="'+esc('本回合已獲得 '+entries.length+' 種、共 '+total+' 層輔助效果')+'">'+entries.length+'種·'+total+'層</span><div class="raid-buff-list" aria-label="'+esc(desc)+'">'+entries.map(b=>{
+ const info=RAID_SUPPORT[b.kind],title=info.name+' ×'+b.layers+'｜'+info.detail;
+ return '<span role="img" aria-label="'+esc(title)+'" title="'+esc(title)+'" data-kind="'+b.kind+'" data-layers="'+b.layers+'" style="--buff:'+b.color+'" class="raid-buff-badge'+(info.cost===2?' legend-buff':'')+'"><span aria-hidden="true" class="raid-buff-symbol">'+b.icon+'</span><span aria-hidden="true" class="raid-buff-layer">×'+b.layers+'</span></span>';
+ }).join('')+'</div>';
+}
+function raidShowBuffs(i,buffs){
+ const strip=$('raidMember'+i)?.querySelector('.raid-buff-strip');if(!strip)return;
+ const sig=raidBuffEntries(buffs).map(b=>b.kind+':'+b.layers).join('|');if(strip.dataset.buffSignature!==sig){strip.innerHTML=raidBuffHtml(buffs);strip.dataset.buffSignature=sig}strip.classList.toggle('hidden',!sig);
+}
 function raidBuffText(buffs){return [...new Set(buffs||[])].map(k=>RAID_SUPPORT[k].name+(raidBuffLayers(buffs,k)>1?' ×2':'')).join('、')}
 let potionMemory={earned:{},spent:{}};
 function potionData(){const d=localRead(POTION_KEY);potionMemory={earned:{...potionMemory.earned,...(d.earned||{})},spent:{...potionMemory.spent,...(d.spent||{})}};return potionMemory}
@@ -1958,7 +2055,7 @@ function raidTeam(s,h){
   const c=character(p.character),shield=p.shield||h?.broken?.[i]||h?.absorbed?.[i],answered=!!s.answers?.['p'+i],dead=p.hp<=0&&!h?.devoured?.[i],last=p.hp===1,energy=p.hp>0?Math.max(0,Math.min(5,p.charge||0)):0,cost=skillCost(p),ready=energy>=cost,ult=canUltimate(p)&&p.hp>0,supportCost=RAID_SUPPORT[p.character]&&s.players.some((x,j)=>j!==i&&raidActive(s,j))?raidSupportEnergy(p):0,supportReady=supportCost>0&&energy>=supportCost,charged=ready||supportReady;
   const gauge='<div class="charge-dots raid-charge '+(ready?'is-ready ':'')+(supportReady?'support-ready ':'')+(ult?'ultimate-ready ':'')+(last?'awakening-charge':'')+'" role="img" aria-label="蓄能 '+energy+'／5 格'+(supportReady?'，輔助技能能量已足':'')+'">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=energy?'lit ':'')+(n===cost?'cost-mark ':'')+(n===supportCost?'support-mark':'')+'"></i>').join('')+'<span class="raid-energy-count">'+energy+'/5</span></div>';
   const pose=dead?'dead ':last?'raid-last ':p.hp>0&&hpPercent(p)<20?'raid-low ':'';
-  return '<div class="raid-member '+(i===me?'self ':'')+pose+(charged?'raid-charged ':'')+'" data-hero="'+c.id+'" id="raidMember'+i+'" style="--member:'+c.color+';--aura:'+c.color+';--hero-light:'+c.light+';--power:'+energy+';--idle-delay:'+(-i*.23)+'s"><div class="raid-unit"><i class="raid-aura '+(energy?'active ':'')+(charged?'ready':'')+'"></i>'+svg(p.character)+(shield?'<i class="raid-bubble"></i>':'')+'</div><div class="raid-member-name">'+esc(p.name)+(i===me?'★':'')+'</div><div class="raid-mini-hp"><i style="width:'+hpPercent(p)+'%"></i></div><small>'+p.hp+' HP'+(p.hp<=0?' · K.O.':last?' · 鎖血':answered&&s.phase==='question'?' · ✓':'')+'</small>'+gauge+'</div>'
+  return '<div class="raid-member '+(i===me?'self ':'')+pose+(charged?'raid-charged ':'')+'" data-hero="'+c.id+'" id="raidMember'+i+'" style="--member:'+c.color+';--aura:'+c.color+';--hero-light:'+c.light+';--power:'+energy+';--idle-delay:'+(-i*.23)+'s"><div class="raid-unit"><i class="raid-aura '+(energy?'active ':'')+(charged?'ready':'')+'"></i>'+svg(p.character)+(shield?'<i class="raid-bubble"></i>':'')+'<div class="raid-buff-strip hidden"'+(i===me?' aria-live="polite"':'')+'></div></div><div class="raid-member-name">'+esc(p.name)+(i===me?'★':'')+'</div><div class="raid-mini-hp"><i style="width:'+hpPercent(p)+'%"></i></div><small>'+p.hp+' HP'+(p.hp<=0?' · K.O.':last?' · 鎖血':answered&&s.phase==='question'?' · ✓':'')+'</small>'+gauge+'</div>'
  }).join('')
 }
 function raidPotionUI(s){
@@ -1994,7 +2091,7 @@ function raidRender(s){
  $('raidArena').classList.toggle('boss-enraged',raidEnrage(s));raidBossStatus(s);
  const bossArt=$('raidBossArt');
  if(bossArt.dataset.match!==s.matchId||!bossArt.querySelector('svg')){bossArt.innerHTML=raidBossArt()+'<i class="raid-bubble boss-bubble invincible-bubble hidden"></i>';bossArt.dataset.match=s.matchId;bossArt.classList.remove('raid-boss-ko','boss-hurt')}
- if(!same){bossArt.classList.toggle('raid-boss-ko',s.boss.hp===0&&!h);bossArt.classList.remove('boss-hurt');bossArt.classList.toggle('boss-venom',raidVenomCount(s.boss)>0);bossArt.querySelector('.boss-bubble')?.classList.toggle('hidden',!h?.guard);$('raidTeam').innerHTML=raidTeam(s,h)}
+ if(!same){bossArt.classList.toggle('raid-boss-ko',s.boss.hp===0&&!h);bossArt.classList.remove('boss-hurt');bossArt.classList.toggle('boss-venom',raidVenomCount(s.boss)>0);bossArt.querySelector('.boss-bubble')?.classList.toggle('hidden',!h?.guard);$('raidTeam').classList.toggle('raid-buffs-active',s.players.some((p,i)=>raidBuffEntries(h?.supportBuffs?.[i]).length>0));$('raidTeam').innerHTML=raidTeam(s,h)}
  raidBossVisual(s);raidHeroStances(s);
  raidPotionUI(s);
  if(intro){$('countdownOverlay').classList.remove('hidden');raidIntroClock(s);$('raidQuestion').textContent='準備挑戰化學魔王';$('raidOptions').innerHTML='';return}
@@ -2047,10 +2144,18 @@ function raidAnimate(s,h){
  function effect(c,type,from,to,msg,at){later(()=>{if(!from||!to)return;const [x,y]=point(from),[xb,yb]=point(to),e=document.createElement('i');e.className='raid-fx '+type;e.style.cssText='--hit:'+c.color+';left:'+x+'px;top:'+y+'px;--dx:'+(xb-x)+'px;--dy:'+(yb-y)+'px';area.append(e);later(()=>e.remove(),1050);later(()=>label(to,msg,c.light),420);if(type!=='support-fly'&&type!=='legend-support-fly')soundEffect(type==='ultimate'?'ultimateImpact':type==='crit'?'skillImpact':'punchImpact',c.id)},at)}
  function breakBubble(container,c,at){later(()=>{const b=container?.querySelector('.raid-bubble');if(!b)return;b.classList.add('raid-crack');soundEffect('break',c.id);later(()=>b.remove(),760)},at)}
  const attackStart=h.supporters?.length?820:150,bossStrike=h.supporters?.length?2700:2150;
+ const arrivedBuffs=s.players.map(()=>[]);
  for(const i of h.supporters||[]){
   const c=character(s.players[i].character),info=RAID_SUPPORT[c.id],legend=info.cost===2;pulse(unit(i),legend?'legend-support-ring':'support-ring',c.color);label(unit(i),info.name,c.light);soundEffect('heal',c.id);if(legend){pulse(unit(i),'support-ring',c.light);later(()=>pulse(unit(i),'legend-support-ring',c.light),200);if(i===me)haptic([40,30,60]);}
-  for(let j=0;j<s.players.length;j++)if(j!==i&&h.supportBuffs[j]?.includes(c.id)&&(h.supporters||[]).filter(k=>k!==j&&s.players[k].character===c.id).slice(0,2).includes(i))effect(c,legend?'legend-support-fly':'support-fly',unit(i),unit(j),info.icon+' BUFF',60+i*80);
+  for(let j=0;j<s.players.length;j++){
+   const expected=raidBuffLayers(h.supportBuffs?.[j],c.id),sources=(h.supporters||[]).filter(k=>k!==j&&s.players[k]?.character===c.id).slice(0,expected);
+   if(j===i||!sources.includes(i))continue;
+   const at=60+i*80;effect(c,legend?'legend-support-fly':'support-fly',unit(i),unit(j),info.icon+' BUFF',at);
+   later(()=>{if(raidBuffLayers(arrivedBuffs[j],c.id)<expected)arrivedBuffs[j].push(c.id);raidShowBuffs(j,arrivedBuffs[j])},at+420);
+  }
  }
+ // Reconcile against the shared history before attacks so all clients see identical capped stacks.
+ if(s.players.some((p,i)=>raidBuffEntries(h.supportBuffs?.[i]).length))later(()=>s.players.forEach((p,i)=>raidShowBuffs(i,h.supportBuffs?.[i])),780);
  let attackIndex=0;
  for(const i of h.answers.map((_,i)=>i).sort((a,b)=>h.answers[a].at-h.answers[b].at||a-b)){
   const p=s.players[i],c=character(p.character),el=member(i),u=unit(i);
@@ -2094,4 +2199,4 @@ setInterval(()=>{if(!state)return;const s=state,t=now();if(s.raid){raidTick(s,t)
  }updateClock();const due=s.phase==='question'&&t>=s.deadline||s.phase==='skill'&&t>=s.skillDeadline||s.phase==='feedback'&&t>=s.next;if(!due)return;if(mode==='solo'){s.phase==='question'?settle(s,t):s.phase==='skill'?finishSkills(s,t):advance(s,t);render()}else if(mode==='friend'){tx(x=>{const z=now();if(x.phase==='question'&&z>=x.deadline)return settle(x,z);if(x.phase==='skill'&&z>=x.skillDeadline)return finishSkills(x,z);if(x.phase==='feedback'&&z>=x.next)return advance(x,z)}).catch(e=>{$('status').textContent=e.message})}},200);load();
 
 </script></body></html>
-<!-- REDOX BATTLE v35.1 COMPLETE -->
+<!-- REDOX BATTLE v35.3 COMPLETE -->
