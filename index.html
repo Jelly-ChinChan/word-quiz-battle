@@ -453,7 +453,7 @@ body.in-raid{overflow:hidden;overscroll-behavior:none}body.in-raid header,body.i
 @keyframes watch-pulse{0%,100%{box-shadow:0 0 3px #a691ff44}50%{box-shadow:0 0 8px #a691ffc0}}
 @media(max-width:350px){.spectating .watch-live{font-size:8px;padding:2px 3px}}@media(prefers-reduced-motion:reduce){.spectating .watch-live{animation:none}}
 
-/* V37.0 · elemental raid cinema & black flame phase */
+/* V37.1 · elemental raid cinema & black flame phase */
 .raid-boss-art .boss-mount{opacity:0;transform-origin:50% 100%;transform:translateY(12px) scale(.8);transition:opacity .42s,transform .55s}
 .raid-boss-art .boss-torso{transform-origin:120px 145px;transition:transform .55s}
 .raid-boss-art.phase-two{width:min(63%,245px);filter:drop-shadow(0 0 10px #ff3c43) drop-shadow(0 0 13px #480e50)}
@@ -491,7 +491,7 @@ body.in-raid{overflow:hidden;overscroll-behavior:none}body.in-raid header,body.i
 @keyframes raid-burn-glow{0%{opacity:.42}100%{opacity:.9}}
 @media(prefers-reduced-motion:reduce){.raid-boss-art.phase-transform,.raid-boss-art.phase-two .boss-mount,.raid-member.raid-burning .raid-unit:after{animation:none!important}.raid-fx.raid-phase-banner{animation:none!important;display:block!important;opacity:1;transform:translate(-50%,-50%)}}
 
-/* V37.0: exact two-second potion window, visible countdown and heal feedback */
+/* V37.1: exact two-second potion window, visible countdown and heal feedback */
 #raidPotion.potion-ready{position:relative;isolation:isolate;overflow:hidden;color:#112a15;background:linear-gradient(135deg,#fff59b,#7efda5);border:2px solid #e7ffae;box-shadow:0 0 17px #a1ff8b,0 0 7px #fff2a5 inset;font-weight:1000;opacity:1;animation:potion-ready-pulse .48s alternate infinite}
 #raidPotion.potion-ready::after{content:"";position:absolute;bottom:0;left:0;width:var(--potion-left,100%);height:3px;background:#277e44;pointer-events:none;transition:width .12s linear}
 .raid-potion-float{position:absolute;z-index:15;left:50%;top:10%;white-space:nowrap;color:#d9ffaf;font-weight:1000;font-size:clamp(12px,3vw,18px);text-shadow:0 0 6px #04a44b,0 1px 3px #071d0e;pointer-events:none;animation:raid-potion-rise 1.35s ease-out both}
@@ -500,7 +500,7 @@ body.in-raid{overflow:hidden;overscroll-behavior:none}body.in-raid header,body.i
 @keyframes raid-potion-rise{0%{transform:translate(-50%,5px) scale(.85);opacity:0}15%{opacity:1;transform:translate(-50%,-9px) scale(1.12)}75%{opacity:1}100%{transform:translate(-50%,-40px);opacity:0}}
 @keyframes raid-potion-flash{50%{filter:brightness(1.3) drop-shadow(0 0 17px #7dffab)}}
 @media(prefers-reduced-motion:reduce){#raidPotion.potion-ready,.raid-potion-float,.raid-potion-heal{animation:none}.raid-potion-float{transform:translateX(-50%)}}
-/* V37.0: dual boss choice and ice prison visualization */
+/* V37.1: dual boss choice and ice prison visualization */
 .boss-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 5px}
 .boss-picker .boss-pick{min-width:0;padding:9px 6px;display:flex;align-items:center;text-align:left;gap:6px;border:1px solid #694144;background:linear-gradient(140deg,#321e32,#512637);color:#ffe7cd}
 .boss-picker .boss-pick.ice{border-color:#397eac;background:linear-gradient(140deg,#18243f,#184d76);color:#d8f8ff}
@@ -530,6 +530,15 @@ body.in-raid{overflow:hidden;overscroll-behavior:none}body.in-raid header,body.i
 .raid-ice-execution{position:fixed;inset:0;z-index:120;display:grid;place-items:center;pointer-events:none;text-align:center;color:#edffff;font-weight:1000;font-size:clamp(26px,8vw,55px);text-shadow:0 0 16px #30bcff,0 0 30px #7597ff;background:radial-gradient(ellipse,#1a488abb,#101f68bb 50%,#dbfaff88);animation:ice-execution-show 1.1s ease-out both}
 @keyframes ice-execution-show{0%{opacity:0}15%{opacity:1}70%{opacity:.9}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.ice-boss .boss-flames,.raid-fx.raid-ice-projectile,.raid-ice-execution{animation:none!important}}
+/* V37.1: Ice shield counter and visible boss stun */
+.ice-boss .raid-boss-art.boss-dizzy:not(.raid-boss-ko)>svg{animation:ice-boss-dizzy .78s ease-in-out infinite;filter:hue-rotate(175deg) saturate(.85) brightness(.88)}
+.ice-boss .raid-boss-art.boss-dizzy:not(.raid-boss-ko)::before{content:'✦ 💫 ✦';position:absolute;z-index:12;top:0;left:50%;pointer-events:none;white-space:nowrap;color:#ffe997;font-size:clamp(13px,4vw,25px);text-shadow:0 0 8px #ffe081;animation:ice-dizzy-stars .75s ease-in-out infinite alternate;transform:translateX(-50%)}
+#raidBossArt.boss-dizzy:not(.raid-boss-ko) .boss-face-angry{display:none}#raidBossArt.boss-dizzy:not(.raid-boss-ko) .boss-face-hurt{display:inline}
+.ice-boss .raid-boss-art.boss-dizzy .boss-arm,.ice-boss .raid-boss-art.boss-dizzy .boss-flames{animation-play-state:paused}
+@keyframes ice-boss-dizzy{0%,100%{transform:rotate(-5deg) translateY(1px)}50%{transform:rotate(5deg) translateY(4px)}}
+@keyframes ice-dizzy-stars{from{transform:translateX(-50%) rotate(-9deg) scale(.95)}to{transform:translateX(-50%) rotate(9deg) scale(1.12)}}
+.raid-fx.raid-ice-projectile.raid-reflect-projectile{background:linear-gradient(120deg,#fffddb,#c4fcff 35%,#58beff 48%,#ffeba6 77%,#f7ffff);filter:drop-shadow(0 0 13px #e6fdff) drop-shadow(0 0 8px #ffe4a0)}
+@media(prefers-reduced-motion:reduce){.ice-boss .raid-boss-art.boss-dizzy::before,.ice-boss .raid-boss-art.boss-dizzy>svg{animation:none!important}}
 </style></head><body><main><header><div class="tag">SCIENCE ARENA · 展氏競技場</div><h1>氧化還原大亂鬥</h1><small>知識就是你的攻擊力 · 氧化還原 · v35</small></header>
 <section id="home" class="panel"><h2>01　選擇你的戰鬥夥伴</h2><div id="winProgress" class="win-progress" aria-live="polite">角色及勝場載入中… 若此訊息持續顯示，請確認 index.html 已完整上傳，包含最後的 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;。</div><div id="characters" class="grid"></div><p id="characterInfo" class="hidden" aria-hidden="true"></p><div id="passiveInfo" class="hidden" aria-hidden="true"></div><details class="achievement-box"><summary id="achievementSummary">成就與稱號</summary><label>戰鬥稱號<select id="titleSelect"></select></label><div id="achievementList"></div></details><details class="achievement-box"><summary>英雄熟練度</summary><div class="mastery-card" id="masteryInfo"></div></details><details class="achievement-box"><summary>宿敵對決</summary><div id="rivalList"></div></details><details class="achievement-box"><summary>近期戰鬥回顧</summary><div id="replayList"></div></details><h2 style="margin-top:20px">02　設定對戰</h2><label>玩家暱稱<input id="nickname" maxlength="16" placeholder="輸入你的專屬暱稱" autocomplete="nickname" aria-describedby="nicknameHint" enterkeyhint="done"></label><p id="nicknameHint" class="nickname-hint" role="status" aria-live="polite">第一次建立或加入房間前，請先設定暱稱。</p><div class="row"><label>題目難度<select id="level"><option value="學測範圍" selected>學測範圍題（40題型／120題）</option><option value="國中基礎">國中基礎（20題型／60題）</option><option value="高一必修">高一必修題（20題型／60題）</option><option value="選修分科">選修分科（20題）</option><option value="all">混合（60題型／140題）</option></select></label><label>電腦難度<select id="botLevel"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option></select></label></div><div class="stack"><button id="solo" class="primary">⚔ 電腦對戰</button><button id="create">建立好友房間</button><label class="spectator-permission"><input type="checkbox" id="allowSpectators" checked><span>開放知道房號者觀戰<small>建立一般／魔王房時生效</small></span></label><div class="room-entry"><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="六位數房號" aria-label="房號"><div class="room-entry-actions"><button id="join" type="button">⚔ 加入對戰</button><button id="watchRoom" type="button">👁 進入觀戰</button></div></div></div><div class="boss-picker" id="raidBossChoice" role="group" aria-label="選擇討伐魔王"></div><div class="extra-actions"><button class="rev-primary" id="revenge">⚔ 錯題復仇<small id="revengeCount"></small></button><button class="raid-primary" id="raidCreate">🔥 化學魔王戰<small>2～4 人合作討伐 · 強化魔王</small></button><button class="raid-primary raid-solo-primary" id="raidSoloCreate" type="button" disabled>🔒 單挑魔王<small>解鎖全部 3 位傳說英雄後開放</small></button></div><small class="muted" id="raidWins"></small><button id="soundToggle" type="button" class="audio-toggle" aria-pressed="true">🔊 戰鬥音效：開啟</button><button id="musicToggle" type="button" class="audio-toggle" aria-pressed="true">♫ 背景音樂：開啟</button><p id="bankStatus" class="muted"></p><p id="homeNotice" class="home-notice" role="status"></p><p id="homeError" class="error" role="alert"></p><p class="warn">先作答者準備攻擊；後作答者答對可防禦反擊。雙方皆答對時，先手基礎攻擊 12 HP、後手 10 HP。連對 3／5／7 題分別增加 1／2／3 HP。蓄能最多 5 格，發動技能消耗 3 格；1 HP 瀕死覺醒時只需 2 格。答錯蓄能歸零。技能選擇限時 3 秒。護盾啟動當回合完全停止攻擊（含反擊），最多維持本回合及接下來兩回合，不可提前刷新。連續兩次開盾皆成功吸收，額外獲得 1 格蓄能。新盾吸收傷害技能並回血 11 HP；存量盾遭技能擊破僅受 10 HP（寒冰狐首次破盾 7 HP）。史萊姆的毒液命中無盾對手會造成接下來兩回合各 2 HP 的毒傷；開盾會立即解毒且擋住新毒。毒液與新盾同回合：至多 10 HP、無吸收回血且破盾；已有護盾：毒液減半（至多 10 HP）後破盾。破盾當次仍擋住中毒；寒冰狐首次破盾至多 7 HP。毒傷最低只能扣到 1 HP。血量低於 20% 出現專屬覺醒氣場。每第 5、6、10、11…回合觸發雙方共同的戰場事件。神話英雄集滿 5 格可使用專屬貼身大招（3 倍傷害，仍受護盾相剋）。普通攻擊及答錯扣血最低只到 1 HP，必須以爆擊或神話貼身技能擊倒對手！好友對戰已設定 Firebase，建立房間後分享六位數房號；電腦對戰不需連線。</p></section>
 <section id="waiting" class="panel hidden"><h2>等待好友加入</h2><div id="roomCode" class="roomcode"></div><p class="muted">請對方輸入相同房號。</p><p id="duelWatchState" class="watch-state"></p><div class="row"><button id="copyRoom">複製房號</button><button id="cancel">離開房間</button></div><p id="waitError" class="error"></p></section>
@@ -549,7 +558,7 @@ body.in-raid{overflow:hidden;overscroll-behavior:none}body.in-raid header,body.i
  </section><section id="raidWaiting" class="panel hidden"><h2 id="raidWaitTitle">化學魔王戰 · 小隊集結</h2><div id="raidRoomCode" class="roomcode"></div><p id="raidWaitCount" class="muted"></p><p id="raidWatchState" class="watch-state"></p><div id="raidRoster"></div><p class="raid-wait-note" id="raidWaitRules">分享六位數房號，隊友使用首頁「加入對戰」。至少 2 位真人即可開始，最多 4 位。2／3／4 人時，魔王最大血量分別為 240／360／480 HP。魔王每題 2～8 秒隨機作答，搶先答對才可攻擊；答對皆可蓄能。魔王會預告是否放招，技能無法閃避。普攻 18 HP、範圍技 30 HP、指定技扣最大血量 65%。新盾可完全吸收指定技並回血；範圍技減傷但不回血。魔王低於 40% 血量時，普攻命中會附加灼燒。不同稀有度組隊加成 ×1.2／×1.5。普通英雄答對可消耗 1 格、傳說英雄消耗 2 格使用專屬隊友輔助技；搶先答對者輔助後仍可普攻，同種增益最多 2 層。魔王攻擊先鎖血 1 HP，瀕死者再遭傷害技能擊中會被吞噬。討伐成功勝場 +3、傷藥 +1（每場限用一瓶，答對並成功閃避普攻後 2 秒內可回滿血）。普通攻擊不能終結魔王。</p><div class="row"><button id="raidCopy">複製房號</button><button id="raidExit">離開房間</button></div><button id="raidStart" class="primary" style="width:100%;margin-top:8px">開始討伐</button><p id="raidWaitError" class="error"></p></section>
 <section id="raidBattle" class="hidden"><div id="raidArena"><div class="raid-boss-name"><strong id="raidBossName">⚠ 氧化之王</strong><span id="raidBossHP"></span></div><div class="raid-boss-health"><i id="raidBossBar"></i></div><div id="raidRage" class="raid-rage hidden"><strong id="raidRageLabel">❄ 怒氣</strong><div class="raid-rage-track"><i id="raidRageBar"></i></div><small id="raidRageValue">0 / 100</small></div><div><div id="raidBossState" class="raid-boss-state"></div><div id="raidNext" class="raid-next"></div><div id="raidBossSpeech" class="raid-boss-speech" aria-live="polite"></div></div><div id="raidBossArt" class="raid-boss-art"></div><div id="raidTeam" class="raid-team"></div></div><div class="raid-qa"><div class="meta"><span id="raidRound"></span><span class="watch-live" aria-hidden="true">👁 LIVE</span><span id="raidClock"></span></div><div class="timebar"><i id="raidTimerBar"></i></div><div id="raidQuestion" class="question"></div><div class="options" id="raidOptions"></div><div class="status" id="raidStatus" aria-live="polite"></div><div class="raid-foot"><button id="raidMusic">♫ 背景音樂</button><button id="raidPotion" disabled>🧪 傷藥 0</button><button id="raidQuit">離開討伐</button></div></div></section>
 <section id="raidEnd" class="panel hidden"><h2 id="raidEndTitle" class="result"></h2><p id="raidEndStats" style="text-align:center"></p><div id="raidReward" class="win-progress"></div><button id="raidEndMusic" class="result-music-toggle">♫ 結算音樂</button><h2>隊伍戰績</h2><div id="raidEndBoard"></div><h2>本場回顧</h2><div id="raidRecap"></div><button id="raidAgain" style="width:100%;margin-top:10px" class="primary">返回角色選擇</button></section><div id="raidFinish" class="raid-finish hidden"></div>
-<footer class="foot">REDOX BATTLE · v37.0</footer></main><div id="heroDetailOverlay" class="hero-detail-overlay hidden" tabindex="0" role="dialog" aria-modal="true" aria-labelledby="heroDetailName"><div class="hero-detail" id="heroDetailCard"><div class="hero-detail-focus"><div id="heroDetailArt" class="hero-detail-art"></div><h2 id="heroDetailName"></h2><div id="heroDetailTier" class="hero-detail-tier"></div><div id="heroMastery" class="hero-detail-mastery"></div></div><div class="hero-detail-intro"><div class="hero-detail-section"><div class="hero-detail-kicker">主動技能</div><strong id="heroActiveName"></strong><p id="heroActiveText" class="hero-type-text"></p></div><div class="hero-detail-section"><div class="hero-detail-kicker">專屬被動</div><strong id="heroPassiveName"></strong><p id="heroPassiveText" class="hero-type-text"></p></div><p id="heroDetailUlt" class="hero-detail-extra hidden"></p><p id="heroDetailSupport" class="hero-detail-extra hidden"></p></div><p class="hero-close-hint"><b>✓ 已選取</b> 點擊任意位置返回選角</p></div></div><div id="countdownOverlay" class="intro-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="countdownSub"><div class="intro-content"><div class="intro-vs">READY · FIGHT</div><div id="countdownValue" aria-live="polite">準備</div><p id="countdownSub">等待雙方載入完成</p><button id="countdownCancel" type="button">取消對戰</button></div></div><div id="skillPanel" class="skill-overlay hidden"><div class="skill-panel" role="dialog" aria-modal="true" aria-labelledby="skillTitle"><h3 id="skillTitle">⚡ 技能就緒</h3><div id="skillClock" class="skill-clock">3 秒</div><p id="skillHint" class="muted"></p><div class="row"><button id="skillShield" class="shield-btn"><svg class="skill-emblem" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 4 70 15 68 43Q65 65 40 76Q15 65 12 43L10 15Z" fill="#2a84ba" stroke="#b5f6ff" stroke-width="3"/><path d="M40 13 60 22 58 44Q55 59 40 66Q25 59 22 44L20 22Z" fill="#70dfff55" stroke="#8cfaff"/><path d="M40 22V56M24 39H56" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>護盾<small>放棄本回合攻擊 · 持續 3 回合<br>減傷 50% · 開盾解毒 · 新盾吸收技能回血 11 HP（毒液例外）</small></button><button id="skillCrit" class="crit-btn"><svg class="skill-emblem" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 2 48 20 67 8 63 29 79 40 60 48 69 69 49 61 40 79 30 60 10 70 18 48 1 40 20 30 12 8 32 20Z" fill="#f6772d" stroke="#ffd08b" stroke-width="2"/><path d="M44 12 24 43H38L33 69 59 35H45L53 12Z" fill="#fff9bf"/></svg>爆擊<small>2 倍傷害 · 破盾僅 10 HP · 解除鎖血</small></button><button id="skillHold">保留<small>繼續蓄能</small></button></div><button id="skillSupport" class="raid-support-choice hidden" type="button"><strong id="supportName"></strong><small id="supportDesc"></small><small id="supportCost">⚡ 消耗 1 格 · 先答對仍可普攻 · 同種最多 2 層</small></button><button id="skillUltimate" class="ultimate-choice hidden" type="button"><strong id="ultimateName"></strong><small id="ultimateDesc"></small><small>⚡ 消耗 5 格 · 3 倍傷害 · 可終結 · 仍受護盾相剋</small></button></div></div><script>window.addEventListener("error",function(){var e=document.getElementById("winProgress");if(e&&!document.getElementById("characters").children.length)e.textContent="遊戲載入失敗：請確認 index.html 完整上傳，或使用 Chrome 重新開啟。";});</script><script>
+<footer class="foot">REDOX BATTLE · v37.1</footer></main><div id="heroDetailOverlay" class="hero-detail-overlay hidden" tabindex="0" role="dialog" aria-modal="true" aria-labelledby="heroDetailName"><div class="hero-detail" id="heroDetailCard"><div class="hero-detail-focus"><div id="heroDetailArt" class="hero-detail-art"></div><h2 id="heroDetailName"></h2><div id="heroDetailTier" class="hero-detail-tier"></div><div id="heroMastery" class="hero-detail-mastery"></div></div><div class="hero-detail-intro"><div class="hero-detail-section"><div class="hero-detail-kicker">主動技能</div><strong id="heroActiveName"></strong><p id="heroActiveText" class="hero-type-text"></p></div><div class="hero-detail-section"><div class="hero-detail-kicker">專屬被動</div><strong id="heroPassiveName"></strong><p id="heroPassiveText" class="hero-type-text"></p></div><p id="heroDetailUlt" class="hero-detail-extra hidden"></p><p id="heroDetailSupport" class="hero-detail-extra hidden"></p></div><p class="hero-close-hint"><b>✓ 已選取</b> 點擊任意位置返回選角</p></div></div><div id="countdownOverlay" class="intro-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="countdownSub"><div class="intro-content"><div class="intro-vs">READY · FIGHT</div><div id="countdownValue" aria-live="polite">準備</div><p id="countdownSub">等待雙方載入完成</p><button id="countdownCancel" type="button">取消對戰</button></div></div><div id="skillPanel" class="skill-overlay hidden"><div class="skill-panel" role="dialog" aria-modal="true" aria-labelledby="skillTitle"><h3 id="skillTitle">⚡ 技能就緒</h3><div id="skillClock" class="skill-clock">3 秒</div><p id="skillHint" class="muted"></p><div class="row"><button id="skillShield" class="shield-btn"><svg class="skill-emblem" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 4 70 15 68 43Q65 65 40 76Q15 65 12 43L10 15Z" fill="#2a84ba" stroke="#b5f6ff" stroke-width="3"/><path d="M40 13 60 22 58 44Q55 59 40 66Q25 59 22 44L20 22Z" fill="#70dfff55" stroke="#8cfaff"/><path d="M40 22V56M24 39H56" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>護盾<small>放棄本回合攻擊 · 持續 3 回合<br>減傷 50% · 開盾解毒 · 新盾吸收技能回血 11 HP（毒液例外）</small></button><button id="skillCrit" class="crit-btn"><svg class="skill-emblem" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 2 48 20 67 8 63 29 79 40 60 48 69 69 49 61 40 79 30 60 10 70 18 48 1 40 20 30 12 8 32 20Z" fill="#f6772d" stroke="#ffd08b" stroke-width="2"/><path d="M44 12 24 43H38L33 69 59 35H45L53 12Z" fill="#fff9bf"/></svg>爆擊<small>2 倍傷害 · 破盾僅 10 HP · 解除鎖血</small></button><button id="skillHold">保留<small>繼續蓄能</small></button></div><button id="skillSupport" class="raid-support-choice hidden" type="button"><strong id="supportName"></strong><small id="supportDesc"></small><small id="supportCost">⚡ 消耗 1 格 · 先答對仍可普攻 · 同種最多 2 層</small></button><button id="skillUltimate" class="ultimate-choice hidden" type="button"><strong id="ultimateName"></strong><small id="ultimateDesc"></small><small>⚡ 消耗 5 格 · 3 倍傷害 · 可終結 · 仍受護盾相剋</small></button></div></div><script>window.addEventListener("error",function(){var e=document.getElementById("winProgress");if(e&&!document.getElementById("characters").children.length)e.textContent="遊戲載入失敗：請確認 index.html 完整上傳，或使用 Chrome 重新開啟。";});</script><script>
 const DEFAULT_CHARS = [
 {"id":"dragon","name":"烈焰龍","type":"火焰系","color":"#ef633c","light":"#ffd59a","symbol":"🔥","skill":"烈焰爆擊"},
 {"id":"fox","name":"寒冰狐","type":"冰霜系","color":"#429bdc","light":"#d9f4ff","symbol":"❄️","skill":"極地冰刃"},
@@ -1758,7 +1767,7 @@ function renderEnd(){recordAchievements(state);rivalRecord(state,me);saveReplay(
 function script(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(Error('Firebase SDK 載入失敗'));document.head.append(s)})}
 function roomError(stage,e){
  const raw=String(e?.code||e?.message||e||'未知錯誤'),msg=String(e?.message||raw),both=raw+' '+msg;
- if(/permission[_ -]?denied|permission_denied|PERMISSION_DENIED/i.test(both))return Error(stage+'失敗：Firebase 權限拒絕（'+raw+'）。請檢查 Realtime Database 是否已發布 V37.0 規則。');
+ if(/permission[_ -]?denied|permission_denied|PERMISSION_DENIED/i.test(both))return Error(stage+'失敗：Firebase 權限拒絕（'+raw+'）。請檢查 Realtime Database 是否已發布 V37.1 規則。');
  if(/auth\/operation-not-allowed/i.test(both))return Error(stage+'失敗：Firebase 未啟用匿名登入。請在 Authentication → Sign-in method 啟用 Anonymous。');
  if(/auth\/|network|SDK|unavailable|offline|timeout|disconnected/i.test(both))return Error(stage+'失敗：'+msg+'（'+raw+'）。請確認網路、Firebase 專案與匿名登入設定。');
  return Error(stage+'失敗：'+msg);
@@ -1772,10 +1781,10 @@ async function connect(){
  uid=auth.user.uid;db=database
 }
 function attach(ref){room=ref;progressRound=-1;variantRound=-1;lastRound=-1;lastResult='';room.on('value',snap=>{const s=snap.val();if(!s){detach();show('home');$('homeError').textContent='房間已關閉';return}state=s;if(s.raid)mode='raid';me=s.players.findIndex(p=>p.id===uid);if(me<0){detach();show('home');$('homeError').textContent='無法辨識玩家';return}render()},e=>{const msg=roomError('監聽房間',e).message;$('waitError').textContent=msg;$('raidWaitError').textContent=msg;$('homeError').textContent=msg;$('countdownSub').textContent=msg;$('status').textContent=msg;$('raidStatus').textContent=msg})}
-async function createRoom(){await connect();mode='friend';const scope=$('level').value,q=sample(scope);for(let k=0;k<8;k++){code=String(Math.floor(100000+Math.random()*900000));const ref=db.ref('rooms_v2/'+code);const out=await ref.transaction(s=>s?undefined:{phase:'waiting',players:[profile(uid)],questions:q,scope,created:now(),allowSpectators:!!$('allowSpectators').checked,combatVersion:370},undefined,false);if(out.committed){$('roomCode').textContent=code;attach(ref);return}}throw Error('無法建立房間，請再試一次')}
+async function createRoom(){await connect();mode='friend';const scope=$('level').value,q=sample(scope);for(let k=0;k<8;k++){code=String(Math.floor(100000+Math.random()*900000));const ref=db.ref('rooms_v2/'+code);const out=await ref.transaction(s=>s?undefined:{phase:'waiting',players:[profile(uid)],questions:q,scope,created:now(),allowSpectators:!!$('allowSpectators').checked,combatVersion:371},undefined,false);if(out.committed){$('roomCode').textContent=code;attach(ref);return}}throw Error('無法建立房間，請再試一次')}
 function roomJoinProblem(s,who,t){
  if(!s)return '房號不存在，請確認房主已建立房間。';
- if(s.combatVersion!==370)return '版本不相容：請雙方更新至最新版，並重新建立房間。';
+ if(s.combatVersion!==371)return '版本不相容：請雙方更新至最新版，並重新建立房間。';
  if(!Array.isArray(s.players)||!s.players.length)return '房間資料不完整，請重新建立。';
  if(s.players.some(p=>p?.id===who))return '你已經在這個房間內，請另開新房間。';
  if(s.phase!=='waiting')return s.allowSpectators===true?'房間已開始對戰，可以改按「進入觀戰」。':'房間已開始對戰，請房主重新建立房間。';
@@ -1787,7 +1796,7 @@ function roomJoinProblem(s,who,t){
 function roomJoinState(s,who,t,roomCode,guest){
  if(roomJoinProblem(s,who,t))return;
  if(s.raid){s.players.push(guest);return s}
- return {...prepareGame(game([s.players[0],guest],s.questions,t,s.scope,`friend:${roomCode}:${s.created}`),t),created:s.created,allowSpectators:s.allowSpectators===true,combatVersion:370}
+ return {...prepareGame(game([s.players[0],guest],s.questions,t,s.scope,`friend:${roomCode}:${s.created}`),t),created:s.created,allowSpectators:s.allowSpectators===true,combatVersion:371}
 }
 async function joinRoom(){
  code=$('roomInput').value.trim().normalize('NFKC');
@@ -1808,7 +1817,7 @@ async function joinRoom(){
 }
 function spectatorRoomProblem(s,who,t){
  if(!s)return '房號不存在，請確認房主已建立房間。';
- if(s.combatVersion!==370)return '此房間使用舊版遊戲，請房主更新 V37.0 並重新建立房間。';
+ if(s.combatVersion!==371)return '此房間使用舊版遊戲，請房主更新 V37.1 並重新建立房間。';
  if(s.allowSpectators!==true)return '房主未開放觀戰。';
  if(!Array.isArray(s.players)||!s.players.length)return '房間資料不完整，請重新建立。';
  if(s.players.some(p=>p?.id===who))return '你是此房間的參賽者，不能切換為觀戰者。';
@@ -1880,7 +1889,7 @@ function rivalRecord(s,i){if(s.raid||mode!=='friend'||s.phase!=='end'||!s.matchI
 function rivalSummary(op){const e=localRead(RIVAL_KEY)[op?.rivalId];if(!e)return null;const results=Object.values(e.matches||{});return {name:e.name,w:results.filter(x=>x==='win').length,l:results.filter(x=>x==='loss').length,d:results.filter(x=>x==='draw').length,n:results.length}}
 function rivalText(s){if(mode!=='friend'||s.raid)return '';const e=rivalSummary(s.players[1-me]);if(!e||!e.n)return '';return '⚔ 宿敵對決 · 過往 '+e.w+' 勝 '+e.l+' 敗'+(e.d?' '+e.d+' 和':'')}
 function replaySnapshot(s,i){
- const hist=Object.entries(s.history||{}).sort((a,b)=>Number(a[0].slice(1))-Number(b[0].slice(1))).map(([key,h])=>{const q=s.questions[+key.slice(1)];return {round:+key.slice(1)+1,question:q.question,options:q.options,answer:q.answer,explanation:q.explanation,mine:h.answers[i]?.choice??-1,other:s.raid?null:h.answers[1-i]?.choice??-1,ok:!!h.ok[i],skill:h.skills?.[i]||'hold',supportName:h.skills?.[i]==='support'?RAID_SUPPORT[s.players[i].character]?.name:null,fast:h.fast?.[i]??null,buffs:h.supportBuffs?.[i]?.length?[raidBuffText(h.supportBuffs[i])]:[],move:h.move||null,venomTick:h.venomTick||0,venomApplied:h.venomApplied||0,devoured:!!h.devoured?.[i],control:h.captureTarget===i?(h.captureKO?'冰獄斬殺':'囚禁 2 回合'):h.stunned?.[i]?'暈眩':h.frozenApplied?.[i]?'冰封':h.thawed?.[i]?'解凍':h.controlBefore?.[i]?.captured>0?'囚禁中':h.controlBefore?.[i]?.stun>0?'暈眩中':null,damage:s.raid?h.damage?.[i]||0:h.actualHits?.[i]||0,taken:h.dmg?.[i]||0,hp:h.hpAfter?.[i]??null,bossHp:h.bossAfter??null,heal:(h.heal?.[i]||0)+(h.passiveHeal?.[i]||0)+(h.supportHeal?.[i]||0)+(h.potion?.[i]||0),absorbed:!!h.absorbed?.[i],broken:!!h.broken?.[i],inactive:!!h.inactive?.[i]}})
+ const hist=Object.entries(s.history||{}).sort((a,b)=>Number(a[0].slice(1))-Number(b[0].slice(1))).map(([key,h])=>{const q=s.questions[+key.slice(1)];return {round:+key.slice(1)+1,question:q.question,options:q.options,answer:q.answer,explanation:q.explanation,mine:h.answers[i]?.choice??-1,other:s.raid?null:h.answers[1-i]?.choice??-1,ok:!!h.ok[i],skill:h.skills?.[i]||'hold',supportName:h.skills?.[i]==='support'?RAID_SUPPORT[s.players[i].character]?.name:null,fast:h.fast?.[i]??null,buffs:h.supportBuffs?.[i]?.length?[raidBuffText(h.supportBuffs[i])]:[],move:h.move||null,venomTick:h.venomTick||0,venomApplied:h.venomApplied||0,devoured:!!h.devoured?.[i],control:h.reflectedBy===i?'新盾反彈冰錐':h.rescued?.[i]?'隊友救援':h.rescueBy===i?'救回隊友':h.captureTarget===i?(h.captureKO?'冰獄斬殺':'囚禁 2 回合'):h.stunned?.[i]?'暈眩':h.frozenApplied?.[i]?'冰封':h.thawed?.[i]?'解凍':h.controlBefore?.[i]?.captured>0?'囚禁中':h.controlBefore?.[i]?.stun>0?'暈眩中':null,damage:s.raid?h.damage?.[i]||0:h.actualHits?.[i]||0,taken:h.dmg?.[i]||0,hp:h.hpAfter?.[i]??null,bossHp:h.bossAfter??null,heal:(h.heal?.[i]||0)+(h.passiveHeal?.[i]||0)+(h.supportHeal?.[i]||0)+(h.potion?.[i]||0),absorbed:!!h.absorbed?.[i],broken:!!h.broken?.[i],inactive:!!h.inactive?.[i]}})
  const own=s.players[i],op=s.raid?{name:raidBossName(s),hp:s.boss.hp}:s.players[1-i];return {id:s.matchId,date:Date.now(),hero:own.character,name:op.name,raid:!!s.raid,bossType:s.raid?raidBossType(s):null,soloRaid:!!s.soloRaid,aiTeam:s.soloRaid&&s.players.length>1,result:s.raid?(s.boss.hp===0?'討伐成功':'討伐失敗'):own.hp>op.hp?'勝利':own.hp<op.hp?'敗北':'平手',hist}
 }
 function saveReplay(s,i){if(s.phase!=='end'||!s.matchId)return;const data=localRead(REPLAY_KEY,[]);if(!Array.isArray(data)||data.some(x=>x.id===s.matchId))return;localWrite(REPLAY_KEY,[replaySnapshot(s,i),...data].slice(0,8))}
@@ -1904,7 +1913,7 @@ function raidBossArtFor(s){
 }
 // v31: deterministic shared boss action, fast-answer gate, potions and squad bonus.
 const RAID_CAP=4, RAID_HP_BY_TEAM=[0,235,240,360,480], RAID_SOLO_DAMAGE_FACTOR={normal:1,legend:1.20,mythic:1.48}, RAID_BOSS_NORMAL_DAMAGE=18, RAID_BOSS_AOE_DAMAGE=30, RAID_BOSS_TARGET_RATIO=.65, RAID_WIN_CREDIT=3, POTION_KEY='redox-battle.potions.v31';
-const RAID_ACTIONS={freeze:'永凍領域・全體冰封',stun:'冰錐墜擊・單體暈眩',normal:'普通擴散攻擊',aoe:'熔岩風暴・全體技能',target:'赤核殲滅・指定技能',guard:'絕對結界・無敵護盾'};
+const RAID_ACTIONS={stunned:'💫 魔王暈眩・停止行動',freeze:'永凍領域・全體冰封',stun:'冰錐墜擊・單體暈眩',normal:'普通擴散攻擊',aoe:'熔岩風暴・全體技能',target:'赤核殲滅・指定技能',guard:'絕對結界・無敵護盾'};
 // Raid-exclusive one- or two-charge support skills. Sources do not benefit from their own buff.
 const RAID_SUPPORT={
  dragon:{name:'烈焰戰吼',icon:'🔥',detail:'本回合其他存活隊友對魔王造成的攻擊傷害增加 20%。'},
@@ -1971,7 +1980,7 @@ function renderBossChoice(){
  $('raidCreate').innerHTML=RAID_BOSSES[raidBossChoice].icon+' 化學魔王戰<small>2～4 人 · '+RAID_BOSSES[raidBossChoice].name+'</small>';
 }
 function raidIceRageGain(s){return s?.players?.length===1?({normal:8,legend:9,mythic:10})[raidRarity(s.players[0])]||8:ICE_RAGE_GAIN}
-function raidBossRules(s){return raidIsIce(s)?'普攻 12 HP；冰錐使指定玩家下回合暈眩（0 傷害、不能答題）；全場冰封 5 HP，答對才能解凍（解凍當回合只蓄能、不攻擊）。兩招均無法靠護盾抵擋。每回合怒氣 +'+raidIceRageGain(s)+'，滿 100 捕捉一位玩家 2 回合，再被捕捉便直接出局。二階普攻命中附加凍傷。':'普攻 18 HP、範圍技 30 HP、指定技扣最大血量 65%。新盾吸收指定技並回血；範圍技減傷但不回血。二階普攻命中附加灼燒。'}
+function raidBossRules(s){return raidIsIce(s)?'普攻 12 HP；冰錐使指定玩家下回合暈眩（0 傷害）；同回合新開護盾可反彈冰錐，使魔王下一回合無法作答、攻擊或蓄怒。舊盾無法反彈。全場冰封 5 HP，盾不能抵擋，答對才能解凍（解凍當回合只蓄能、不攻擊）。每回合怒氣 +'+raidIceRageGain(s)+'，滿 100 捕捉一位玩家，最多囚禁 2 回合；隊友普攻或傷害技能命中魔王，或反彈冰錐，都可立即救援。再次被捕捉便直接出局。二階普攻命中附加凍傷。':'普攻 18 HP、範圍技 30 HP、指定技扣最大血量 65%。新盾吸收指定技並回血；範圍技減傷但不回血。二階普攻命中附加灼燒。'}
 function raidProfile(id){return {...profile(id),raidPotions:potionCount(),potionUsed:false}}
 function raidRarity(p){const c=character(p.character);return c.tier===2?'mythic':c.unlock?'legend':'normal'}
 function raidSoloAttackFactor(p){return RAID_SOLO_DAMAGE_FACTOR[raidRarity(p)]||1}
@@ -1987,6 +1996,7 @@ function raidQuestionWindow(s,t){if(raidIsIce(s)&&!s.players.some((p,i)=>raidCan
 function raidEligible(s,i){return raidCanAnswer(s,i)&&!s.pending?.frozenBefore?.[i]&&!!s.pending?.ok?.[i]&&(raidSupportReady(s,i)||(skillReady(s.players[i])&&(!!s.pending?.fast?.[i]||!s.players[i].shield)))}
 function raidSkillAllowed(s,i,choice){return raidEligible(s,i)&&(choice==='hold'||(choice==='support'?raidSupportReady(s,i):skillAllowed(s.players[i],choice)&&(!!s.pending.fast[i]||choice==='shield')))}
 function raidPower(s){return ['aoe','target','freeze','stun'].includes(s.bossMove)}
+function raidBossStunned(s){return raidIsIce(s)&&s.bossMove==='stunned'}
 function raidGuard(s){return s.bossMove==='guard'}
 function raidEnrage(s){return !!s.boss.phase2||s.boss.hp<s.boss.maxHp*.4}
 function raidBurning(s){return s.boss.hp>0&&s.boss.hp<s.boss.maxHp*.4}
@@ -2003,15 +2013,18 @@ function raidFeedbackDelay(h,bossDead){
 function raidDrawMove(s,r,streak){
  if(r===0||streak>=2)return 'normal';
  const v=hashText(s.matchId+':move:'+r)%100,n=s.players.length;
- // V37.0: base probabilities before forced normal turns. Keep 2–8s answering and at most two consecutive special turns.
+ // V37.1: base probabilities before forced normal turns. Keep 2–8s answering and at most two consecutive special turns.
  if(raidIsIce(s)){const [normal,freeze,stun]=n===1?[25,27,43]:[36,33,26];return v<normal?'normal':v<normal+freeze?'freeze':v<normal+freeze+stun?'stun':'guard'}
  const [normal,aoe,target]=n===1?[12,30,53]:[35,20,38];
  return v<normal?'normal':v<normal+aoe?'aoe':v<normal+aoe+target?'target':'guard'
 }
 function raidPlanStart(s){s.bossMove='normal';s.bossStreak=0;s.bossNext=raidDrawMove(s,1,0);return s}
-function raidPlanAdvance(s){s.bossMove=s.bossNext||raidDrawMove(s,s.round,s.bossStreak||0);s.bossStreak=s.bossMove==='normal'?0:(s.bossStreak||0)+1;s.bossNext=raidDrawMove(s,s.round+1,s.bossStreak);return s}
-function raidSetBossTime(s){s.bossAnswerAt=s.start+2000+hashText(s.matchId+':speed:'+s.round)%6001;return s}
-function raidPending(s,t){if(s.soloRaid&&s.players.length>2)throw Error('單挑魔王最多攜帶 1 位 AI 隊友。');return raidPlanStart({...s,phase:'preparing',prepareAt:t,ready:{},boss:{rage:0,hp:(RAID_HP_BY_TEAM[s.players.length]||480),maxHp:(RAID_HP_BY_TEAM[s.players.length]||480),phase2:false,poison:0,venom:[0,0]},teamBuff:raidMultiplier(s.players),round:0,answers:{},history:{},matchId:'raid:'+s.code+':'+s.created})}
+function raidPlanAdvance(s){
+ if(raidIsIce(s)&&s.boss.stun>0){s.bossMove='stunned';s.bossStreak=0;s.bossNext=raidDrawMove(s,s.round+1,0);return s}
+ s.bossMove=s.bossNext==='stunned'?raidDrawMove(s,s.round,s.bossStreak||0):s.bossNext||raidDrawMove(s,s.round,s.bossStreak||0);s.bossStreak=s.bossMove==='normal'?0:(s.bossStreak||0)+1;s.bossNext=raidDrawMove(s,s.round+1,s.bossStreak);return s
+}
+function raidSetBossTime(s){s.bossAnswerAt=raidBossStunned(s)?s.deadline+1:s.start+2000+hashText(s.matchId+':speed:'+s.round)%6001;return s}
+function raidPending(s,t){if(s.soloRaid&&s.players.length>2)throw Error('單挑魔王最多攜帶 1 位 AI 隊友。');return raidPlanStart({...s,phase:'preparing',prepareAt:t,ready:{},boss:{rage:0,stun:0,hp:(RAID_HP_BY_TEAM[s.players.length]||480),maxHp:(RAID_HP_BY_TEAM[s.players.length]||480),phase2:false,poison:0,venom:[0,0]},teamBuff:raidMultiplier(s.players),round:0,answers:{},history:{},matchId:'raid:'+s.code+':'+s.created})}
 function raidReady(s,id,t){if(!s?.raid||s.phase!=='preparing')return;const p=s.players.find(x=>x.id===id);if(!p||s.ready?.[id])return;s.ready=s.ready||{};s.ready[id]=true;if(s.players.every(x=>x.departed||s.ready[x.id]))beginCountdown(s,t);return s}
 function startRaidQuestion(s,t){const out=startCountdownQuestion(s,t);if(!out)return;return raidQuestionWindow(raidSetBossTime(out),t)}
 function raidAnswer(s,i,choice,t,r){if(!s?.raid||s.phase!=='question'||s.round!==r||s.deadline<=t||!raidCanAnswer(s,i)||!Number.isInteger(choice)||choice<0||choice>3||s.answers?.['p'+i])return;s.answers=s.answers||{};s.answers['p'+i]={choice,at:t};return raidSettle(s,t)}
@@ -2033,7 +2046,7 @@ async function raidUsePotion(){
 function raidSettle(s,t){
  if(s.phase!=='question')return s;
  if(t<s.deadline&&s.players.some((p,i)=>raidCanAnswer(s,i)&&!s.answers?.['p'+i]))return s;
- const q=s.questions[s.round],inactive=s.players.map((p,i)=>!raidCanAnswer(s,i)),frozenBefore=s.players.map((p,i)=>raidFrozen(s,i)),ans=s.players.map((p,i)=>s.answers?.['p'+i]||{choice:-1,at:s.deadline}),ok=ans.map((a,i)=>!inactive[i]&&a.choice===q.answer),fast=ok.map((v,i)=>v&&!frozenBefore[i]&&ans[i].at<s.bossAnswerAt),first=fast.map((v,i)=>v?i:-1).filter(i=>i>=0).sort((a,b)=>ans[a].at-ans[b].at||a-b)[0]??-1;
+ const q=s.questions[s.round],inactive=s.players.map((p,i)=>!raidCanAnswer(s,i)),frozenBefore=s.players.map((p,i)=>raidFrozen(s,i)),ans=s.players.map((p,i)=>s.answers?.['p'+i]||{choice:-1,at:s.deadline}),ok=ans.map((a,i)=>!inactive[i]&&a.choice===q.answer),fast=ok.map((v,i)=>v&&!frozenBefore[i]&&(raidBossStunned(s)||ans[i].at<s.bossAnswerAt)),first=fast.map((v,i)=>v?i:-1).filter(i=>i>=0).sort((a,b)=>ans[a].at-ans[b].at||a-b)[0]??-1;
  for(let i=0;i<s.players.length;i++){
   const p=s.players[i];if(inactive[i])continue;
   if(ok[i]){
@@ -2043,7 +2056,7 @@ function raidSettle(s,t){
   }else if(p.character==='robot'&&(p.rebootUses||0)<2){p.rebootUses=(p.rebootUses||0)+1;p.charge=Math.min(2,p.charge||0)}
   else{p.combo=0;p.charge=0}
  }
- const bossFirst=!ans.some((a,i)=>!inactive[i]&&a.choice>=0&&a.at<s.bossAnswerAt),guardConverted=bossFirst&&s.bossMove==='guard';
+ const bossFirst=!raidBossStunned(s)&&!ans.some((a,i)=>!inactive[i]&&a.choice>=0&&a.at<s.bossAnswerAt),guardConverted=bossFirst&&s.bossMove==='guard';
  if(guardConverted)s.bossMove=hashText(s.matchId+':guard-counter:'+s.round)%100<60?(raidIsIce(s)?'stun':'target'):(raidIsIce(s)?'freeze':'aoe');
  s.pending={answers:ans,ok,fast,inactive,first,bossFirst,guardConverted,frozenBefore};
  if(s.players.some((p,i)=>raidEligible(s,i))){s.phase='skill';s.skillDeadline=t+skillDuration;return s}return raidResolve(s,t)
@@ -2052,10 +2065,14 @@ function raidChoose(s,i,choice,t,r){if(!s?.raid||s.phase!=='skill'||s.round!==r|
 function raidFinishSkills(s,t){if(s.phase!=='skill')return s;if(t<s.skillDeadline&&s.players.some((p,i)=>raidEligible(s,i)&&!s.skills?.['p'+i]))return s;return raidResolve(s,t)}
 function raidResolve(s,t){
  const {answers:ans,ok,fast,inactive,first,bossFirst,guardConverted,frozenBefore=[]}=s.pending,n=s.players.length,arr=()=>Array(n).fill(0),damage=arr(),dmg=arr(),heal=arr(),passiveHeal=arr(),absorbed=arr(),broken=arr(),locked=arr(),devoured=arr(),dodged=arr(),attempted=arr(),bossHeal=arr(),supportHeal=arr(),supportCharge=arr(),supportMitigation=arr(),burnTick=arr(),burnApplied=arr(),burnCleanse=arr(),burnLocked=arr(),supportBuffs=s.players.map(()=>[]),passives=s.players.map(()=>[]),hpBefore=s.players.map(p=>p.hp),skills=s.players.map((p,i)=>raidSkillAllowed(s,i,s.skills?.['p'+i]||'hold')?(s.skills?.['p'+i]||'hold'):'hold');
- const ice=raidIsIce(s),controlBefore=s.players.map(raidControlState),offField=s.players.map((p,i)=>!raidOnField(s,i)),thawed=arr(),stunned=arr(),frozenApplied=arr(),released=arr();
- let captureTarget=-1,captureKO=false,captureHeal=0,rageBefore=s.boss.rage||0,ragePeak=rageBefore;
- const power=raidPower(s),guard=raidGuard(s),move=s.bossMove,bossBefore=s.boss.hp,buff=s.teamBuff||1;let bossLocked=false,finisher=-1,poisonApplied=0,poisonTick=0,venomApplied=0,venomTick=0,target=-1;
+ const ice=raidIsIce(s),controlBefore=s.players.map(raidControlState),offField=s.players.map((p,i)=>!raidOnField(s,i)),thawed=arr(),stunned=arr(),frozenApplied=arr(),released=arr(),rescued=arr();
+ let reflectedBy=-1,rescueBy=-1,rescueVia='none',captureTarget=-1,captureKO=false,captureHeal=0,rageBefore=s.boss.rage||0,ragePeak=rageBefore;
+ const power=raidPower(s),guard=raidGuard(s),bossStunned=raidBossStunned(s),move=s.bossMove,bossBefore=s.boss.hp,buff=s.teamBuff||1;let bossLocked=false,finisher=-1,poisonApplied=0,poisonTick=0,venomApplied=0,venomTick=0,target=-1;
  const mark=(i,label)=>passives[i].push(label),restore=(p,i,v)=>{const h=Math.min(v,maxHP(p)-p.hp);if(h>0){p.hp+=h;passiveHeal[i]+=h}};
+ // The answer phase has already ended for captives, so released heroes return immediately
+ // but remain protected from the current round's attacks. Capture count is not reset.
+ function rescueCaptives(by,via){if(!ice)return;let saved=false;for(let j=0;j<n;j++){const p=s.players[j];if(!raidActive(s,j)||!controlBefore[j].captured||!p.captured)continue;p.captured=0;rescued[j]=1;released[j]=1;saved=true;mark(j,'隊友命中魔王：立即救援')}if(saved){rescueBy=by;rescueVia=via;mark(by,'成功救援被捕捉隊友')}}
+
  if(ice)for(let i=0;i<n;i++){const p=s.players[i];if(raidActive(s,i)&&frozenBefore[i]&&ok[i]){p.frozen=false;thawed[i]=1;mark(i,'答對解凍')}}
  for(let i=0;i<n;i++){const p=s.players[i];if(inactive[i]||!raidActive(s,i))continue;if(skills[i]!=='hold')p.charge=Math.max(0,p.charge-raidSupportCost(p,skills[i]));if(skills[i]==='shield'){p.shield=3;if((p.burn||0)>0){p.burn=0;burnCleanse[i]=1;mark(i,ice?'護盾解除凍傷':'護盾熄滅灼燒')}}}
  // Apply all support selections before attacks, regardless of answering order. Identical buffs stack up to two layers per recipient.
@@ -2081,7 +2098,7 @@ function raidResolve(s,t){
    if(p.character==='ruby'&&(p.crystalUses||0)<3){p.crystalUses=(p.crystalUses||0)+1;hit+=3;mark(i,'緋晶穿擊')}}
   hit=Math.round(hit*buff*(n===1?raidSoloAttackFactor(p):1)*(power?1.5:1)*(1+.2*raidBuffLayers(supportBuffs[i],'dragon')+.35*raidBuffLayers(supportBuffs[i],'celestial')));
   if(!special&&hit>=s.boss.hp){hit=Math.max(0,s.boss.hp-1);bossLocked=true}
-  hit=Math.min(hit,s.boss.hp);s.boss.hp-=hit;damage[i]=hit;if(hit>0&&supportBuffs[i].includes('slime')){venomApplied=Math.max(venomApplied,raidBuffLayers(supportBuffs[i],'slime'));mark(i,'腐蝕毒印附著')}if(s.boss.hp===0){finisher=i;bossLocked=false}
+  hit=Math.min(hit,s.boss.hp);s.boss.hp-=hit;damage[i]=hit;if(ice&&(hit>0||bossLocked))rescueCaptives(i,'attack');if(hit>0&&supportBuffs[i].includes('slime')){venomApplied=Math.max(venomApplied,raidBuffLayers(supportBuffs[i],'slime'));mark(i,'腐蝕毒印附著')}if(s.boss.hp===0){finisher=i;bossLocked=false}
  }
  // Existing active-skill poison is separate from the support poison. Support poison ticks on the next two rounds, not the application round.
  const venomBefore=raidVenomTimers(s.boss),venomActive=venomBefore.filter(x=>x>0).length;
@@ -2095,12 +2112,15 @@ function raidResolve(s,t){
  const nextVenom=venomBefore.map(x=>Math.max(0,x-1)).concat(Array(venomApplied).fill(2)).sort((a,b)=>b-a).slice(0,2);
  s.boss.venom=s.boss.hp>0?nextVenom:[0,0];
  const phase2Triggered=!s.boss.phase2&&raidBurning(s);if(phase2Triggered)s.boss.phase2=true;
- const bossAttacks=s.boss.hp>0&&!guard,burningAttack=bossAttacks&&move==='normal'&&raidBurning(s);
- if(bossAttacks&&(move==='target'||move==='stun')){const alive=s.players.map((p,i)=>i).filter(i=>raidOnField(s,i));if(alive.length)target=alive[hashText(s.matchId+':target:'+s.round)%alive.length]}
+ const bossAttacks=s.boss.hp>0&&!guard&&!bossStunned,burningAttack=bossAttacks&&move==='normal'&&raidBurning(s);
+ if(bossAttacks&&(move==='target'||move==='stun')){const alive=s.players.map((p,i)=>i).filter(i=>raidOnField(s,i)&&!offField[i]);if(alive.length)target=alive[hashText(s.matchId+':target:'+s.round)%alive.length]}
  for(let i=0;i<n;i++){
-  if(!raidOnField(s,i))continue;const p=s.players[i],targeted=move==='target'&&target===i,freezeHit=bossAttacks&&ice&&move==='freeze';
+  if(!raidOnField(s,i)||offField[i])continue;const p=s.players[i],targeted=move==='target'&&target===i,freezeHit=bossAttacks&&ice&&move==='freeze';
   // Frozen and stunned heroes remain on the field; captured heroes are absent.
-  if(bossAttacks&&ice&&move==='stun'&&target===i){stunned[i]=1;mark(i,'冰錐暈眩：下一回合不能答題')}
+  if(bossAttacks&&ice&&move==='stun'&&target===i){
+   if(skills[i]==='shield'){reflectedBy=i;s.boss.stun=1;s.bossNext='stunned';mark(i,'新盾反彈冰錐：魔王暈眩 1 回合');rescueCaptives(i,'reflect')}
+   else{stunned[i]=1;mark(i,'冰錐暈眩：下一回合不能答題')}
+  }
   if(freezeHit){frozenApplied[i]=1;p.frozen=true;mark(i,'冰封：答對才能解凍')}
 
   let hit=0;
@@ -2144,11 +2164,13 @@ function raidResolve(s,t){
  if(ice){
   for(let i=0;i<n;i++){const p=s.players[i],before=controlBefore[i];if(!raidActive(s,i)){p.stun=0;p.captured=0;p.frozen=false;continue}
    p.stun=Math.max(stunned[i]?1:0,Math.max(0,before.stun-1));
-   p.captured=Math.max(0,before.captured-1);if(before.captured>0&&!p.captured){released[i]=1;mark(i,'冰獄釋放')}
+   p.captured=rescued[i]?0:Math.max(0,before.captured-1);if(before.captured>0&&!p.captured&&!rescued[i]){released[i]=1;mark(i,'冰獄釋放')}
    if(s.boss.hp===0){p.captured=0;p.stun=0;p.frozen=false}
   }
-  if(s.boss.hp>0){ragePeak=Math.min(ICE_RAGE_MAX,rageBefore+raidIceRageGain(s));s.boss.rage=ragePeak;
-   if(ragePeak>=ICE_RAGE_MAX){const targets=s.players.map((p,i)=>i).filter(i=>raidOnField(s,i)&&!offField[i]);
+  if(bossStunned)s.boss.stun=0;
+  if(s.boss.hp<=0)s.boss.stun=0;
+  if(s.boss.hp>0&&!bossStunned){ragePeak=Math.min(ICE_RAGE_MAX,rageBefore+raidIceRageGain(s));s.boss.rage=ragePeak;
+   if(ragePeak>=ICE_RAGE_MAX&&reflectedBy<0){const targets=s.players.map((p,i)=>i).filter(i=>raidOnField(s,i)&&!offField[i]);
     if(targets.length){captureTarget=targets[hashText(s.matchId+':capture:'+s.round)%targets.length];const p=s.players[captureTarget];p.captureCount=(p.captureCount||0)+1;s.boss.rage=0;
      if(p.captureCount>=2){captureKO=true;dmg[captureTarget]+=p.hp;p.hp=0;p.shield=0;p.stun=0;p.captured=0;p.frozen=false;p.burn=0;captureHeal=Math.min(Math.round(s.boss.maxHp*.1),s.boss.maxHp-s.boss.hp);s.boss.hp+=captureHeal;mark(captureTarget,'第二次捕捉：冰獄斬殺')}
      else{p.captured=2;p.stun=0;mark(captureTarget,'第一次捕捉：冰獄囚禁 2 回合')}
@@ -2157,7 +2179,7 @@ function raidResolve(s,t){
   }
  }
  s.history=s.history||{};s.history['r'+s.round]={answers:ans,ok,fast,inactive,first,skills,damage,dmg,heal,passiveHeal,absorbed,broken,passives,hpBefore,hpAfter:s.players.map(p=>p.hp),bossBefore,bossAfter:s.boss.hp,bossBroken:false,bossBreakBy:-1,bossLocked,finisher,poisonTick,venomTick,venomApplied,venomActive,venomLeft:raidVenomCount(s.boss),power,move,guard,target,locked,devoured,bossHeal,dodged,attempted,buff,bossAnswerAt:s.bossAnswerAt,start:s.start,supporters,supportBuffs,supportHeal,supportCharge,supportMitigation,phase2Triggered,burningAttack,bossFirst:!!bossFirst,guardConverted:!!guardConverted,burnApplied,burnTick,burnCleanse,burnLocked,burnLeft:s.players.map(p=>p.burn||0),potion:s.players.map(p=>p.potionUsed&&p.potionRound===s.round?p.potionHeal:0)};
- delete s.pending;delete s.skills;delete s.skillDeadline;s.phase='feedback';const h=s.history['r'+s.round];h.feedbackAt=t;if(ice)Object.assign(h,{controlBefore,controlAfter:s.players.map(raidControlState),offField,thawed,stunned,frozenApplied,released,captureTarget,captureKO,captureHeal,rageBefore,ragePeak,rageAfter:s.boss.rage||0});
+ delete s.pending;delete s.skills;delete s.skillDeadline;s.phase='feedback';const h=s.history['r'+s.round];h.feedbackAt=t;if(ice)Object.assign(h,{controlBefore,controlAfter:s.players.map(raidControlState),offField,thawed,stunned,frozenApplied,released,rescued,rescueBy,rescueVia,reflectedBy,bossStunned,captureTarget,captureKO,captureHeal,rageBefore,ragePeak,rageAfter:s.boss.rage||0});
  if(s.players.some((p,i)=>raidPotionEligible(s,i,h))){h.potionOpenAt=t+raidBossStrikeDelay(h);h.potionCloseAt=h.potionOpenAt+RAID_POTION_WINDOW_MS}
  s.next=t+raidFeedbackDelay(h,s.boss.hp===0);return s
 }
@@ -2201,10 +2223,12 @@ function raidBotAnswerAt(s,i){return s.start+2500+Math.floor(raidBotRoll(s,i,'ti
 function raidBotAnswerChoice(s,i){const q=s.questions[s.round];return raidBotRoll(s,i,'correct')<.78?q.answer:(q.answer+1+Math.floor(raidBotRoll(s,i,'wrong')*3))%4}
 function raidBotSkill(s,i){
  if(!raidEligible(s,i))return 'hold';
- const p=s.players[i],fast=!!s.pending.fast[i],warn=s.bossMove!=='normal',others=s.players.map((x,j)=>({p:x,j})).filter(x=>x.j!==i&&raidActive(s,x.j)),can=k=>raidSkillAllowed(s,i,k),roll=raidBotRoll(s,i,'skill');
+ const p=s.players[i],fast=!!s.pending.fast[i],warn=s.bossMove!=='normal'&&!raidBossStunned(s),others=s.players.map((x,j)=>({p:x,j})).filter(x=>x.j!==i&&raidActive(s,x.j)),can=k=>raidSkillAllowed(s,i,k),roll=raidBotRoll(s,i,'skill');
  // Only use the public skill warning; don't distinguish the hidden boss move until it resolves.
  if(fast&&s.boss.hp<=Math.round(25*(s.teamBuff||1))){if(can('ultimate'))return 'ultimate';if(can('crit'))return 'crit'}
  if(warn&&!raidIsIce(s)&&can('shield')&&(p.hp<=Math.max(1,maxHP(p)*.35)||(!fast&&roll<.42)))return 'shield';
+ // Ice AI never sacrifices a fast correct attack for a speculative counter; slow answers can try a new shield.
+ if(warn&&raidIsIce(s)&&can('shield')&&!fast&&roll<.25)return 'shield';
  if(can('support')){
   const useful=({dragon:()=>others.some(x=>s.pending.fast[x.j]),fox:()=>warn,cat:()=>others.some(x=>s.pending.ok[x.j]&&x.p.charge<5),slime:()=>others.some(x=>s.pending.fast[x.j]),rock:()=>warn||others.some(x=>!s.pending.ok[x.j]),robot:()=>others.some(x=>maxHP(x.p)-x.p.hp>=6),phoenix:()=>others.some(x=>maxHP(x.p)-x.p.hp>=12),serpent:()=>warn||others.some(x=>!s.pending.ok[x.j]),celestial:()=>others.some(x=>s.pending.fast[x.j]||(s.pending.ok[x.j]&&x.p.charge<5))})[p.character];
   if(useful?.()&&(roll<.78||!fast||others.some(x=>x.p.hp===1)))return 'support';
@@ -2233,7 +2257,7 @@ async function raidTx(fn){
  if(state?.soloRaid){if(busy)return;const out=fn(state);if(out){state=out;render()}return}
  return tx(fn)
 }
-async function createRaid(){const bossType=selectedRaidBoss();await connect();mode='raid';const scope=$('level').value;for(let k=0;k<8;k++){code=String(Math.floor(100000+Math.random()*900000));const ref=db.ref('rooms_v2/'+code),t=now();const out=await ref.transaction(s=>s?undefined:{raid:true,bossType,code,phase:'waiting',host:uid,players:[raidProfile(uid)],questions:sample(scope),scope,created:t,allowSpectators:!!$('allowSpectators').checked,combatVersion:370},undefined,false);if(out.committed){attach(ref);return}}throw Error('無法建立魔王房間，請再試一次')}
+async function createRaid(){const bossType=selectedRaidBoss();await connect();mode='raid';const scope=$('level').value;for(let k=0;k<8;k++){code=String(Math.floor(100000+Math.random()*900000));const ref=db.ref('rooms_v2/'+code),t=now();const out=await ref.transaction(s=>s?undefined:{raid:true,bossType,code,phase:'waiting',host:uid,players:[raidProfile(uid)],questions:sample(scope),scope,created:t,allowSpectators:!!$('allowSpectators').checked,combatVersion:371},undefined,false);if(out.committed){attach(ref);return}}throw Error('無法建立魔王房間，請再試一次')}
 async function raidStartRoom(){try{await tx(s=>{if(!s.raid||s.phase!=='waiting'||s.host!==uid||s.players.length<2||s.players.length>RAID_CAP)return;return raidPending(s,now())})}catch(e){$('raidWaitError').textContent=e.message}}
 async function raidLeave(){if(isSpectating()){leave();return}if(!state?.raid||!room){leave();return}const ref=room;try{await ref.transaction(s=>{if(!s?.raid)return;const i=s.players.findIndex(x=>x.id===uid);if(i<0)return;if(s.phase==='waiting'){s.players.splice(i,1);if(!s.players.length)return null;if(s.host===uid)s.host=s.players[0].id;return s}if(s.phase==='end')return;if(s.phase==='preparing'||s.phase==='countdown'){return null}const p=s.players[i];p.departed=true;p.hp=0;p.shield=0;if(!s.players.some((p,i)=>raidActive(s,i)))s.phase='end';return s},undefined,false)}catch(e){$('raidStatus').textContent=e.message}leave()}
 function raidRecordEnd(s){
@@ -2255,6 +2279,7 @@ function raidBossPresentation(s,t=now()){
  if(raidIsIce(s)){
   const h=s.phase==='feedback'?s.history?.['r'+s.round]:null;
   if(introPhase(s))return {mood:'sneer',line:'歡迎來到永凍冰獄！'};
+  if(raidBossStunned(s)||(h?.reflectedBy>=0&&t>=h.feedbackAt+raidBossStrikeDelay(h)+650))return {mood:'hurt',line:'嗚……竟然被自己的冰錐擊中了！'};
   if(h){if(s.boss.hp===0)return {mood:'rage',line:'吾的寒冰……竟然碎了！'};if(h.captureTarget>=0)return {mood:'rage',line:h.captureKO?'第二次！你的命歸吾了！':'過來吧！成為吾的囚徒！'};if(h.phase2Triggered)return {mood:'rage',line:'極寒解放！霜獄獸，現身！'};if(h.move==='stun')return {mood:'sneer',line:'腦袋凍住了嗎？哈哈！'};if(h.move==='freeze')return {mood:'rage',line:'一切都給吾凍結！'};if(h.guard)return {mood:'sneer',line:'永霜結界，休想突破！'}}
   const lines=['你們的電子，吾收下了！','就這點速度？要結冰囉！','冷到發抖了嗎？','你們這群廢物！','再慢一點，就成冰雕了！','寒冰將審判你們！'];return {mood:raidEnrage(s)?'rage':s.round%2?'sneer':'angry',line:lines[(hashText(s.matchId||'ice')+s.round)%lines.length]}
  }
@@ -2280,10 +2305,11 @@ function raidBossVisual(s,t=now()){
  const el=$('raidBossSpeech'),art=$('raidBossArt'),ko=art.classList.contains('raid-boss-ko'),data=raidBossPresentation(s,t);
  const h=s.phase==='feedback'?s.history?.['r'+s.round]:null;
  art.classList.toggle('phase-two',!!s.boss.phase2&&(!h?.phase2Triggered||art.dataset.phase2Shown===s.matchId));
- art.dataset.mood=ko?'ko':data.mood;
- art.classList.toggle('boss-reading',s.phase==='question'&&t<s.bossAnswerAt);
- art.classList.toggle('boss-ready',s.phase==='question'&&t>=s.bossAnswerAt&&!ko);
- art.classList.toggle('boss-power',s.bossMove!=='normal'&&!ko);
+ const dizzy=raidBossStunned(s)||(h?.reflectedBy>=0&&t>=h.feedbackAt+raidBossStrikeDelay(h)+650);
+ art.classList.toggle('boss-dizzy',!!dizzy&&!ko);art.dataset.mood=ko?'ko':dizzy?'hurt':data.mood;
+ art.classList.toggle('boss-reading',s.phase==='question'&&!dizzy&&t<s.bossAnswerAt);
+ art.classList.toggle('boss-ready',s.phase==='question'&&!dizzy&&t>=s.bossAnswerAt&&!ko);
+ art.classList.toggle('boss-power',s.bossMove!=='normal'&&!dizzy&&!ko);
  const line=ko?(raidIsIce(s)?'不可能……我的冰核！':'不可能……我的赤核！'):data.line;
  if(el.textContent!==line){el.textContent=line;el.classList.remove('taunt-enter');void el.offsetWidth;el.classList.add('taunt-enter')}
  el.classList.toggle('rage-speech',data.mood!=='sneer');
@@ -2329,19 +2355,20 @@ function raidPresentPotion(s,h){
  })
 }
 function raidRageUI(s,h,t){const el=$('raidRage');el.classList.toggle('hidden',!raidIsIce(s));if(!raidIsIce(s))return;
- $('raidRageLabel').textContent='❄ 怒氣 +'+raidIceRageGain(s);let rage=s.boss?.rage||0;if(h&&h.captureTarget>=0){const dt=t-(h.feedbackAt||t),at=raidBossStrikeDelay(h)+650;if(dt<at-300)rage=h.rageBefore;else if(dt<at+1000)rage=ICE_RAGE_MAX}
+ $('raidRageLabel').textContent=raidBossStunned(s)?'💫 怒氣暫停':'❄ 怒氣 +'+raidIceRageGain(s);let rage=s.boss?.rage||0;if(h&&h.captureTarget>=0){const dt=t-(h.feedbackAt||t),at=raidBossStrikeDelay(h)+650;if(dt<at-300)rage=h.rageBefore;else if(dt<at+1000)rage=ICE_RAGE_MAX}
  $('raidRageBar').style.width=rage+'%';$('raidRageValue').textContent=rage+' / 100';el.classList.toggle('rage-full',rage>=80)}
 function raidBossStatus(s,t=now()){
  const el=$('raidBossState'),h=s.phase==='feedback'?s.history?.['r'+s.round]:null,bossAnswered=t>=s.bossAnswerAt;raidRageUI(s,h,t);
  if(introPhase(s)){el.textContent='魔王準備中';$('raidNext').textContent=s.soloRaid?raidPracticeLabel(s):'等待隊友準備 · 傷害 ×'+(s.teamBuff||1).toFixed(1);return}
- if(h){el.textContent=(s.boss.phase2?'二階 · ':'')+(RAID_ACTIONS[h.move]||h.move)+(h.burningAttack?(raidIsIce(s)?' ❄ 凍傷':' 🔥 灼燒'):'')+(h.guardConverted?' · 搶先轉攻':'')+(h.power?' · 易傷 ×1.5':'')+(h.target>=0?' · 目標 '+s.players[h.target].name:'');el.classList.toggle('raid-warning',h.move!=='normal')}
+ if(h){el.textContent=(s.boss.phase2?'二階 · ':'')+(RAID_ACTIONS[h.move]||h.move)+(h.burningAttack?(raidIsIce(s)?' ❄ 凍傷':' 🔥 灼燒'):'')+(h.guardConverted?' · 搶先轉攻':'')+(h.power?' · 易傷 ×1.5':'')+(h.target>=0?' · 目標 '+s.players[h.target].name:'')+(h.reflectedBy>=0?' · 新盾反彈！':'');el.classList.toggle('raid-warning',h.move!=='normal')}
+ else if(raidBossStunned(s)){el.textContent='💫 魔王暈眩中 · 答對即可攻擊';el.classList.remove('raid-warning')}
  else{el.textContent=(raidEnrage(s)?'二階 · ':'')+(s.bossMove==='normal'?(raidBurning(s)?(raidIsIce(s)?'❄ 凍傷普攻':'🔥 灼燒普攻'):'普通攻擊'):'⚠ 即將施放未知技能')+' ｜ '+(s.phase==='question'&&!bossAnswered?'魔王尚未作答':'魔王已作答');el.classList.toggle('raid-warning',s.bossMove!=='normal'||bossAnswered)}
- $('raidNext').textContent=h&&s.boss.hp>0?'下回合：'+(s.bossNext==='normal'?'普通攻擊':'⚠ 魔王準備放招！（種類未知）'):raidPracticeLabel(s);
+ $('raidNext').textContent=h&&s.boss.hp>0?'下回合：'+(s.bossNext==='stunned'?'💫 魔王暈眩，停止行動':s.bossNext==='normal'?'普通攻擊':'⚠ 魔王準備放招！（種類未知）'):raidPracticeLabel(s);
  const venom=raidVenomCount(s.boss);if(venom)el.textContent+=' · ☣ 毒印×'+venom;
  $('raidNext').classList.toggle('raid-warning',!!h&&s.bossNext!=='normal'&&s.boss.hp>0);
 }
 function raidFeedbackText(s,h,q){
- const txt=[];if(h.controlBefore?.[me]?.captured>0)txt.push('冰獄囚禁中，本回合不能作答。');else if(h.controlBefore?.[me]?.stun>0)txt.push('暈眩中，本回合不能作答。');if(h.thawed?.[me])txt.push('❄ 答對解凍！');if(h.frozenApplied?.[me])txt.push('❄ 冰封！下回合答對才能解凍。');if(h.stunned?.[me])txt.push('💫 下回合暈眩！');if(h.released?.[me])txt.push('冰獄釋放！');if(h.captureTarget===me)txt.push(h.captureKO?'第二次捕捉：直接斬殺！':'⛓ 被捕捉 2 回合！');else if(h.captureTarget>=0)txt.push(s.players[h.captureTarget].name+(h.captureKO?'遭冰獄斬殺！':'被捕捉！'));if(h.supporters?.includes(me))txt.push(RAID_SUPPORT[s.players[me].character].name+'！');if(h.supportBuffs?.[me]?.length)txt.push('隊友增益：'+raidBuffText(h.supportBuffs[me])+'。');if(h.ok[me])txt.push(h.fast[me]?'搶先答對！':'答對，取得蓄能！');else if(!h.inactive[me])txt.push('答錯或逾時。');if(h.dodged[me])txt.push('閃避普攻！');if(h.potion?.[me]>0)txt.push('🧪 傷藥恢復 '+h.potion[me]+' HP！');if(h.guard)txt.push('絕對結界：魔王無敵！');if(h.venomApplied)txt.push('毒印附著 '+h.venomApplied+' 層！');if(h.venomTick)txt.push('魔王持續毒傷 −'+h.venomTick+' HP。');if(h.absorbed[me])txt.push('完美吸收，回血 '+h.heal[me]+' HP！');if(h.locked[me]&&!h.potion?.[me]&&!(h.captureKO&&h.captureTarget===me))txt.push('鎖血 1 HP！');if(h.burnCleanse?.[me])txt.push(raidIsIce(s)?'開盾解除凍傷！':'開盾熄滅灼燒！');if(h.burnTick?.[me])txt.push((raidIsIce(s)?'❄ 凍傷':'🔥 灼燒')+' −'+h.burnTick[me]+' HP。');if(h.burnApplied?.[me])txt.push((raidIsIce(s)?'❄ 凍傷':'🔥 灼燒')+' 2 回合！');if(h.devoured[me])txt.push('被魔王吞噬，魔王回血 '+h.bossHeal[me]+' HP。');if(h.bossLocked)txt.push('魔王鎖血 1 HP，須使用傷害技能！');if(h.power&&!h.guard)txt.push('魔王易傷 ×1.5。');return txt.join(' ')+' '+q.explanation;
+ const txt=[];if(h.controlBefore?.[me]?.captured>0)txt.push('冰獄囚禁中，本回合不能作答。');else if(h.controlBefore?.[me]?.stun>0)txt.push('暈眩中，本回合不能作答。');if(h.thawed?.[me])txt.push('❄ 答對解凍！');if(h.frozenApplied?.[me])txt.push('❄ 冰封！下回合答對才能解凍。');if(h.stunned?.[me])txt.push('💫 下回合暈眩！');if(h.rescued?.[me])txt.push('✨ 隊友救援成功！下回合恢復作答。');else if(h.released?.[me])txt.push('冰獄釋放！');if(h.rescueBy===me)txt.push('你救回 '+h.rescued.filter(Boolean).length+' 位隊友！');else if(h.rescueBy>=0&&!h.rescued?.[me])txt.push(s.players[h.rescueBy].name+' 救回隊友！');if(h.reflectedBy>=0)txt.push((h.reflectedBy===me?'你':s.players[h.reflectedBy].name)+'反彈冰錐！魔王下回合暈眩。');if(h.bossStunned)txt.push('魔王暈眩，停止作答、攻擊及怒氣累積。');if(h.captureTarget===me)txt.push(h.captureKO?'第二次捕捉：直接斬殺！':'⛓ 被捕捉 2 回合！');else if(h.captureTarget>=0)txt.push(s.players[h.captureTarget].name+(h.captureKO?'遭冰獄斬殺！':'被捕捉！'));if(h.supporters?.includes(me))txt.push(RAID_SUPPORT[s.players[me].character].name+'！');if(h.supportBuffs?.[me]?.length)txt.push('隊友增益：'+raidBuffText(h.supportBuffs[me])+'。');if(h.ok[me])txt.push(h.fast[me]?'搶先答對！':'答對，取得蓄能！');else if(!h.inactive[me])txt.push('答錯或逾時。');if(h.dodged[me])txt.push('閃避普攻！');if(h.potion?.[me]>0)txt.push('🧪 傷藥恢復 '+h.potion[me]+' HP！');if(h.guard)txt.push('絕對結界：魔王無敵！');if(h.venomApplied)txt.push('毒印附著 '+h.venomApplied+' 層！');if(h.venomTick)txt.push('魔王持續毒傷 −'+h.venomTick+' HP。');if(h.absorbed[me])txt.push('完美吸收，回血 '+h.heal[me]+' HP！');if(h.locked[me]&&!h.potion?.[me]&&!(h.captureKO&&h.captureTarget===me))txt.push('鎖血 1 HP！');if(h.burnCleanse?.[me])txt.push(raidIsIce(s)?'開盾解除凍傷！':'開盾熄滅灼燒！');if(h.burnTick?.[me])txt.push((raidIsIce(s)?'❄ 凍傷':'🔥 灼燒')+' −'+h.burnTick[me]+' HP。');if(h.burnApplied?.[me])txt.push((raidIsIce(s)?'❄ 凍傷':'🔥 灼燒')+' 2 回合！');if(h.devoured[me])txt.push('被魔王吞噬，魔王回血 '+h.bossHeal[me]+' HP。');if(h.bossLocked)txt.push('魔王鎖血 1 HP，須使用傷害技能！');if(h.power&&!h.guard)txt.push('魔王易傷 ×1.5。');return txt.join(' ')+' '+q.explanation;
 }
 function raidRender(s){
  if(s.phase==='waiting'){raidRenderWait(s);return}
@@ -2369,7 +2396,7 @@ function raidRender(s){
  $('raidOptions').innerHTML=q.options.map((o,i)=>'<button data-choice="'+i+'" '+(isSpectating()||s.phase!=='question'||mine||!raidCanAnswer(s,me)?'disabled':'')+' class="'+(h?(i===q.answer?'correct':mine?.choice===i?'wrong':''):mine?.choice===i?'selected':'')+'">'+alphabet[i]+'. '+esc(o)+'</button>').join('');
  if(!isSpectating())$('raidOptions').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=s.round;raidTx(x=>raidAnswer(x,me,+b.dataset.choice,now(),r)).catch(e=>$('raidStatus').textContent=e.message)});
  const alive=s.players.filter((p,i)=>raidCanAnswer(s,i)).length,answered=s.players.filter((p,i)=>raidCanAnswer(s,i)&&s.answers?.['p'+i]).length;
- $('raidStatus').textContent=isSpectating()?spectatorStatus(s,h,q):h?raidFeedbackText(s,h,q):!raidActive(s,me)?(s.soloRaid&&s.players.length===1?'已倒下，挑戰結束。':'已倒下，等待隊友完成討伐。'):s.players[me].captured>0?'🔗 被囚禁冰獄 · 剩 '+s.players[me].captured+' 回合，無法答題':s.players[me].stun>0?'💫 暈眩中 · 本回合無法答題':raidFrozen(s,me)&&s.phase==='question'?'❄️ 冰封中！答對這一題才能解凍。':s.phase==='skill'?'等待技能結算…':mine?(mine.at<s.bossAnswerAt?'搶先作答！':'魔王已先作答；答對仍可蓄能與閃避普攻。')+' '+answered+'/'+alive:now()>=s.bossAnswerAt?'魔王已答！答對仍可蓄能與閃避普攻。':'搶先答對才可攻擊魔王！';
+ $('raidStatus').textContent=isSpectating()?spectatorStatus(s,h,q):h?raidFeedbackText(s,h,q):!raidActive(s,me)?(s.soloRaid&&s.players.length===1?'已倒下，挑戰結束。':'已倒下，等待隊友完成討伐。'):s.players[me].captured>0?'🔗 被囚禁冰獄 · 剩 '+s.players[me].captured+' 回合，無法答題':s.players[me].stun>0?'💫 暈眩中 · 本回合無法答題':raidFrozen(s,me)&&s.phase==='question'?'❄️ 冰封中！答對這一題才能解凍。':s.phase==='skill'?'等待技能結算…':raidBossStunned(s)?(mine?'已作答，等待隊友；魔王本回合無法行動。':'💫 魔王暈眩！答對即可攻擊。'):mine?(mine.at<s.bossAnswerAt?'搶先作答！':'魔王已先作答；答對仍可蓄能與閃避普攻。')+' '+answered+'/'+alive:now()>=s.bossAnswerAt?'魔王已答！答對仍可蓄能與閃避普攻。':'搶先答對才可攻擊魔王！';
  if(isSpectating())disableSpectatorSkills();else raidSkillPanel(s);if(h&&!same){lastResult='raid:'+s.round;raidAnimate(s,h)}if(h)raidPresentPotion(s,h);raidClock(s)
 }
 function raidIntroClock(s){const t=now(),ready=s.players.filter(p=>s.ready?.[p.id]).length,value=s.phase==='preparing'||t<s.countdownAt?'準備':t<s.startAt?String(Math.ceil((s.startAt-t)/1000)):'GO!';if($('countdownValue').textContent!==value){$('countdownValue').textContent=value;$('countdownValue').classList.remove('beat');void $('countdownValue').offsetWidth;$('countdownValue').classList.add('beat');if(/^\d$/.test(value))tone(220+Number(value)*60,190,.18,.10,'triangle')}$('countdownSub').textContent=s.soloRaid?(s.players.length===1?'隱藏挑戰 · 單挑魔王':'隱藏挑戰 · AI 小隊同步倒數'):s.phase==='preparing'?'等待隊友載入 · '+ready+'/'+s.players.length:'小隊同步倒數'}
@@ -2383,11 +2410,11 @@ function raidSkillPanel(s){
  const open=s.phase==='skill'&&raidEligible(s,me)&&!s.skills?.['p'+me],p=s.players[me],panel=$('skillPanel'),fast=!!s.pending?.fast?.[me];panel.classList.toggle('hidden',!open);
  const ready=skillReady(p),aux=raidSupportReady(s,me),support=RAID_SUPPORT[p.character];
  $('skillShield').disabled=!open||!ready||!!p.shield;$('skillCrit').disabled=!open||!ready||!fast;
- $('skillShield').querySelector('small').textContent=raidIsIce(s)?'停止攻擊 · 可減輕普攻並解除凍傷，不能防止暈眩、冰封或捕捉':'停止攻擊 · 新盾吸收指定技能全部傷害並回血；範圍技能減半、不回血';
+ $('skillShield').querySelector('small').textContent=raidIsIce(s)?'停止攻擊 · 新盾反彈冰錐，使魔王暈眩 1 回合；可解除凍傷，不能防止全體冰封或捕捉':'停止攻擊 · 新盾吸收指定技能全部傷害並回血；範圍技能減半、不回血';
  $('skillCrit').querySelector('small').textContent='搶先答對才可使用 · 2 倍傷害 · 終結鎖血';
  $('skillSupport').classList.toggle('hidden',!open||!aux);$('skillSupport').disabled=!open||!aux;
  if(aux){$('skillSupport').style.setProperty('--support-color',character(p.character).color);$('skillSupport').classList.toggle('legend-support',raidSupportEnergy(p)===2);$('supportName').textContent=support.icon+' '+support.name+' · '+(raidSupportEnergy(p)===2?'傳說輔助技':'輔助技');$('supportDesc').textContent=support.detail;$('supportCost').textContent='⚡ 消耗 '+raidSupportEnergy(p)+' 格 · 先答對仍可普攻 · 同種最多 2 層'}$('skillHold').disabled=!open;
- $('skillHint').textContent=(s.bossMove==='normal'?'魔王將普通攻擊。':'魔王即將施放未知技能！')+(fast?' 把握攻擊機會。':(s.players.some((p,i)=>i!==me&&raidActive(s,i))?' 答對但比魔王慢，可使用符合條件的護盾、輔助技或保留。':' 答對但比魔王慢，可開盾或保留蓄能。'))+' 集氣 '+p.charge+'/5';
+ $('skillHint').textContent=(raidBossStunned(s)?'💫 魔王本回合無法行動！':s.bossMove==='normal'?'魔王將普通攻擊。':'魔王即將施放未知技能！')+(fast?' 把握攻擊機會。':(s.players.some((p,i)=>i!==me&&raidActive(s,i))?' 答對但比魔王慢，可使用符合條件的護盾、輔助技或保留。':' 答對但比魔王慢，可開盾或保留蓄能。'))+' 集氣 '+p.charge+'/5';
  const u=ULTIMATES[p.character],special=open&&fast&&canUltimate(p);$('skillUltimate').classList.toggle('hidden',!special);$('skillUltimate').disabled=!special;
  if(special){$('skillUltimate').style.setProperty('--ultimate-color',character(p.character).color);$('ultimateName').textContent='神話貼身技 · '+u.name;$('ultimateDesc').textContent=u.detail}
 }
@@ -2423,7 +2450,7 @@ function raidAnimate(s,h){
  function beam(from,to,width=24){if(!from||!to)return;const [x,y]=point(from),[a,b]=point(to),dx=a-x,dy=b-y;fxAt('raid-boss-beam',x,y,'--sz:'+width+'px;--len:'+Math.hypot(dx,dy)+'px;--angle:'+Math.atan2(dy,dx)+'rad;',750)}
  function phaseCinema(){const [x,y]=point(boss);const badge=fxAt('raid-phase-banner',area.clientWidth/2||x,y,'',1450);if(badge)badge.textContent=ice?'二階覺醒 · 霜獄獸王':'二階覺醒 · 暗焰獸王';boss.dataset.phase2Shown=s.matchId;boss.classList.add('phase-two','phase-transform');splash(boss,ice?bossC:{id:'dragon',color:'#d62454',light:'#ffb25b'},26,110,bossShape);sigil(boss,{color:ice?'#72dcff':'#f92566'},146);firePillar(boss,115,160);soundEffect('ultimateImpact',bossC.id);soundEffect('skillImpact','prism');haptic([90,60,100]);later(()=>boss.classList.remove('phase-transform'),1280)}
  function breakBubble(container,c,at){later(()=>{const b=container?.querySelector('.raid-bubble');if(!b)return;b.classList.add('raid-crack');soundEffect('break',c.id);later(()=>b.remove(),760)},at)}
- const elapsed=Number.isFinite(h.potionOpenAt)&&Number.isFinite(h.feedbackAt)?Math.max(0,now()-h.feedbackAt):0,attackStart=h.supporters?.length?820:150,bossBase=Math.max(0,(h.supporters?.length?2700:2150)-elapsed),bossStrike=Math.max(0,raidBossStrikeDelay(h)-elapsed);if(h.phase2Triggered)later(phaseCinema,bossBase-350);
+ const elapsed=(Number.isFinite(h.potionOpenAt)||h.reflectedBy>=0)&&Number.isFinite(h.feedbackAt)?Math.max(0,now()-h.feedbackAt):0,attackStart=h.supporters?.length?820:150,bossBase=Math.max(0,(h.supporters?.length?2700:2150)-elapsed),bossStrike=Math.max(0,raidBossStrikeDelay(h)-elapsed);if(h.phase2Triggered)later(phaseCinema,bossBase-350);
  if(Number.isFinite(h.potionOpenAt)&&!isSpectating()){
   const refresh=()=>{if(state?.matchId===s.matchId&&state.round===s.round&&state.phase==='feedback')raidPotionUI(state)};
   later(refresh,Math.max(0,h.potionOpenAt-now()));later(refresh,Math.max(0,h.potionCloseAt-now()))
@@ -2440,18 +2467,24 @@ function raidAnimate(s,h){
  }
  // Reconcile against the shared history before attacks so all clients see identical capped stacks.
  if(s.players.some((p,i)=>raidBuffEntries(h.supportBuffs?.[i]).length))later(()=>s.players.forEach((p,i)=>raidShowBuffs(i,h.supportBuffs?.[i])),780);
- let attackIndex=0;
+ let attackIndex=0,rescueAt=-1;
  for(const i of h.answers.map((_,i)=>i).sort((a,b)=>h.answers[a].at-h.answers[b].at||a-b)){
   const p=s.players[i],c=character(p.character),el=member(i),u=unit(i);
   if(h.skills[i]==='shield')later(()=>{el.classList.add('raid-shield-glow','raid-prep-guard');sigil(u,c,76);splash(u,c,10,48,'wave');soundEffect('shield',c.id);later(()=>el.classList.remove('raid-prep-guard'),650)},20);
   if(h.supportHeal?.[i]||h.supportCharge?.[i])later(()=>{el.classList.add('raid-heal');if(h.supportHeal[i])label(u,'+'+h.supportHeal[i]+' HP','#a4ffbc');if(h.supportCharge[i])label(u,'⚡ +'+h.supportCharge[i],'#fff37c')},620);
-  if(h.attempted?.[i]){const at=attackStart+attackIndex++*300;strikeMotion(i,h.skills[i],at);later(()=>{sigil(u,c,h.skills[i]==='ultimate'?105:h.skills[i]==='crit'?80:45);if(h.skills[i]==='ultimate'||h.skills[i]==='crit')soundEffect('skill',c.id)},at);later(()=>{splash(boss,c,h.skills[i]==='ultimate'?22:h.skills[i]==='crit'?16:9,h.skills[i]==='ultimate'?102:h.skills[i]==='crit'?72:43);if(h.skills[i]==='ultimate')later(()=>splash(boss,c,13,82),160)},at+420);if(h.damage[i]>0&&!h.guard)bossRecoil(at+420,h.skills[i]==='crit'||h.skills[i]==='ultimate');effect(c,h.skills[i]==='support'?'hold':h.skills[i],u,boss,h.guard?'免疫':h.damage[i]?'−'+h.damage[i]:'鎖血',at);if(h.guard)later(()=>pulse(boss,'support-ring','#f9b1ff'),at+400)}
+  if(h.attempted?.[i]){const at=attackStart+attackIndex++*300;if(h.rescueVia==='attack'&&h.rescueBy===i)rescueAt=at+420;strikeMotion(i,h.skills[i],at);later(()=>{sigil(u,c,h.skills[i]==='ultimate'?105:h.skills[i]==='crit'?80:45);if(h.skills[i]==='ultimate'||h.skills[i]==='crit')soundEffect('skill',c.id)},at);later(()=>{splash(boss,c,h.skills[i]==='ultimate'?22:h.skills[i]==='crit'?16:9,h.skills[i]==='ultimate'?102:h.skills[i]==='crit'?72:43);if(h.skills[i]==='ultimate')later(()=>splash(boss,c,13,82),160)},at+420);if(h.damage[i]>0&&!h.guard)bossRecoil(at+420,h.skills[i]==='crit'||h.skills[i]==='ultimate');effect(c,h.skills[i]==='support'?'hold':h.skills[i],u,boss,h.guard?'免疫':h.damage[i]?'−'+h.damage[i]:'鎖血',at);if(h.guard)later(()=>pulse(boss,'support-ring','#f9b1ff'),at+400)}
  }
  if(h.venomApplied||h.venomTick){later(()=>{pulse(boss,'venom-burst','#a9f34b');label(boss,h.venomTick?'☣ 毒傷 −'+h.venomTick:'☣ 毒印附著','#baff78');soundEffect('skillImpact','slime')},h.supporters?.length?1950:1350)}
  if(h.guard)later(()=>{pulse(boss,'support-ring','#ff8ee6');sigil(boss,{color:'#ff95f1'},128);splash(boss,{id:'robot',color:'#f16efc',light:'#ffecf9'},18,85,'tech');label(boss,'無敵結界','#ffd3ff');soundEffect('shield','robot')},1500+(h.phase2Triggered?1350:0));
- else if(s.boss.hp>0){
-  bossMotion(bossStrike-380,h.move==='target'?h.target:-1,h.power);later(()=>{sigil(boss,bossC,h.power?128:82);splash(boss,bossC,h.power?18:10,h.power?85:45,bossShape)},bossStrike-450);
-  if(ice&&h.move==='stun'&&h.target>=0){later(()=>{const u=unit(h.target);label(u,'⚠ 冰錐鎖定','#b9f5ff');const [x,y]=point(boss),[a,b]=point(u);fxAt('raid-ice-projectile',x,y,'--dx:'+(a-x)+'px;--dy:'+(b-y)+'px;',850);soundEffect('skill','fox')},bossStrike-650);later(()=>{const u=unit(h.target);splash(u,bossC,18,70,'crystal');label(u,'💫 暈眩 1 回合','#d9f9ff');soundEffect('skillImpact','fox');if(h.target===me)haptic([70,30,70])},bossStrike)}
+ else if(s.boss.hp>0&&!h.bossStunned){
+  bossMotion(bossStrike-380,(h.move==='target'||h.move==='stun')?h.target:-1,h.power);later(()=>{sigil(boss,bossC,h.power?128:82);splash(boss,bossC,h.power?18:10,h.power?85:45,bossShape)},bossStrike-450);
+  if(ice&&h.move==='stun'&&h.target>=0){
+   later(()=>{const u=unit(h.target);label(u,'⚠ 冰錐鎖定','#b9f5ff');const [x,y]=point(boss),[a,b]=point(u);fxAt('raid-ice-projectile',x,y,'--dx:'+(a-x)+'px;--dy:'+(b-y)+'px;',850);soundEffect('skill','fox')},bossStrike-650);
+   if(h.reflectedBy===h.target){
+    later(()=>{const u=unit(h.target);pulse(u,'support-ring','#e8ffff');sigil(u,bossC,92);splash(u,bossC,22,80,'crystal');label(u,'🛡 完美反彈！','#edffbb');const [x,y]=point(u),[a,b]=point(boss);fxAt('raid-ice-projectile raid-reflect-projectile',x,y,'--dx:'+(a-x)+'px;--dy:'+(b-y)+'px;',750);soundEffect('shield',s.players[h.target].character);soundEffect('skillImpact','fox');if(h.target===me)haptic([45,30,65])},bossStrike);
+    later(()=>{boss.classList.add('boss-dizzy');boss.dataset.mood='hurt';splash(boss,bossC,26,108,'crystal');sigil(boss,{color:'#fef59a'},136);label(boss,'💫 暈眩 1 回合','#fff6b0');soundEffect('skillImpact','fox')},bossStrike+650);bossRecoil(bossStrike+650,true);
+   }else later(()=>{const u=unit(h.target);splash(u,bossC,18,70,'crystal');label(u,'💫 暈眩 1 回合','#d9f9ff');soundEffect('skillImpact','fox');if(h.target===me)haptic([70,30,70])},bossStrike)
+  }
   else if(ice&&h.move==='freeze'){later(()=>{pulse(boss,'boss-wave','#88efff');splash(boss,bossC,24,110,'crystal');soundEffect('ultimateImpact','fox')},bossStrike-220);s.players.forEach((p,i)=>{if(h.frozenApplied?.[i])later(()=>{const u=unit(i);firePillar(u,75,135);splash(u,bossC,18,65,'crystal');label(u,'❄ 冰封！','#c3f9ff');if(i===me)haptic([65,30,65])},bossStrike)})}
   else if(h.move==='target'&&h.target>=0){later(()=>{const u=unit(h.target);member(h.target)?.classList.add('raid-targeted');label(u,'⚠ 赤核鎖定','#ff8d90');if(u){const [x,y]=point(u);fxAt('raid-target-lock',x,y,'',850)}},bossStrike-630);later(()=>{beam(boss,unit(h.target),40);firePillar(unit(h.target),84,145);splash(unit(h.target),bossC,24,91,'flame');soundEffect('ultimateImpact','dragon')},bossStrike-130);effect(bossC,'crit',boss,unit(h.target),h.absorbed[h.target]?'完美吸收':h.dmg[h.target]?'−'+h.dmg[h.target]:'鎖血',bossStrike-280)}
   else later(()=>{pulse(boss,'boss-wave',ice?'#84e9ff':h.power?'#ff3257':'#ff9a48');splash(boss,bossC,h.power?24:14,h.power?100:68,bossShape);if(h.power){later(()=>pulse(boss,'boss-wave','#ffb748'),100);later(()=>pulse(boss,'boss-wave','#f0366f'),230)}soundEffect(h.power?'ultimateImpact':'punchImpact',bossC.id)},bossStrike-200);
@@ -2471,7 +2504,7 @@ function raidAnimate(s,h){
  if(ice&&h.controlAfter){
   for(let i=0;i<s.players.length;i++){
    if(h.thawed?.[i])later(()=>{const c={...h.controlBefore[i],frozen:false};raidApplyControl(i,c);splash(unit(i),bossC,18,65,'crystal');label(unit(i),'解凍成功！','#dcfff8');soundEffect('break','fox')},120);
-   if(h.captureTarget!==i)later(()=>{raidApplyControl(i,h.controlAfter[i]);if(h.released?.[i]){const u=unit(i);if(u&&!reduced){const [x,y]=point(u),[a,b]=point(boss);trackAnimation(u,[{transform:'translate('+(a-x)+'px,'+(b-y)+'px) scale(.15)',opacity:0},{transform:'translate(0,-8px) scale(1.1)',opacity:1,offset:.76},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:700,easing:'ease-out'})}splash(u,bossC,17,65,'crystal');label(u,'冰獄釋放！','#d4faff');soundEffect('heal','fox')}},bossStrike+480)
+   if(h.captureTarget!==i)later(()=>{raidApplyControl(i,h.controlAfter[i]);if(h.released?.[i]){const u=unit(i);if(u&&!reduced){const [x,y]=point(u),[a,b]=point(boss);trackAnimation(u,[{transform:'translate('+(a-x)+'px,'+(b-y)+'px) scale(.15)',opacity:0},{transform:'translate(0,-8px) scale(1.1)',opacity:1,offset:.76},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:700,easing:'ease-out'})}splash(u,bossC,17,65,'crystal');label(u,h.rescued?.[i]?'✨ 救援成功！':'冰獄釋放！','#d4faff');soundEffect('heal','fox');if(h.rescued?.[i]&&i===me)haptic([40,30,45])}},h.rescued?.[i]?(h.rescueVia==='reflect'?bossStrike+650:Math.max(0,rescueAt)):bossStrike+480)
   }
   if(h.captureTarget>=0){const i=h.captureTarget,at=bossStrike+650;later(()=>{const u=unit(i),el=member(i);if(!u||!el)return;
     pulse(boss,'boss-vortex','#6ee4ff');sigil(boss,bossC,150);splash(boss,bossC,26,105,'crystal');label(u,h.captureKO?'⛓ 冰獄斬殺！':'⛓ 寒冰捕捉！','#e6fdff');soundEffect('ultimateImpact','fox');if(i===me)haptic([110,50,120]);
@@ -2501,4 +2534,4 @@ setInterval(()=>{if(!state)return;const s=state,t=now();if(isSpectating()){if(in
  }updateClock();const due=s.phase==='question'&&t>=s.deadline||s.phase==='skill'&&t>=s.skillDeadline||s.phase==='feedback'&&t>=s.next;if(!due)return;if(mode==='solo'){s.phase==='question'?settle(s,t):s.phase==='skill'?finishSkills(s,t):advance(s,t);render()}else if(mode==='friend'){tx(x=>{const z=now();if(x.phase==='question'&&z>=x.deadline)return settle(x,z);if(x.phase==='skill'&&z>=x.skillDeadline)return finishSkills(x,z);if(x.phase==='feedback'&&z>=x.next)return advance(x,z)}).catch(e=>{$('status').textContent=e.message})}},200);load();
 
 </script></body></html>
-<!-- REDOX BATTLE v37.0 COMPLETE -->
+<!-- REDOX BATTLE v37.1 COMPLETE -->
